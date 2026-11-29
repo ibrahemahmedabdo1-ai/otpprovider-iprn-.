@@ -1,0 +1,79 @@
+generator client { provider = "prisma-client-js" }
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role { ADMIN SUPPORT CLIENT }
+enum Purpose { REGISTER LOGIN RESET }
+enum Bucket { PENDING AVAILABLE HOLD CLEARING }
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CLIENT)
+  verified     Boolean   @default(false)
+  sessions     Session[]
+  wallets      WalletAccount[]
+}
+model Challenge {
+  id           String   @id @default(cuid())
+  email        String
+  purpose      Purpose
+  codeHash     String
+  passwordHash String?
+  real         Boolean
+  attempts     Int      @default(0)
+  consumed     Boolean  @default(false)
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  @@index([email, createdAt])
+}
+model Session {
+  tokenHash String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+}
+model WalletAccount {
+  id      String        @id @default(cuid())
+  userId  String
+  user    User          @relation(fields: [userId], references: [id])
+  bucket  Bucket
+  balance Decimal       @default(0) @db.Decimal(18, 6)
+  entries LedgerEntry[]
+  @@unique([userId, bucket])
+}
+model LedgerEntry {
+  id        String        @id @default(cuid())
+  eventId   String
+  accountId String
+  account   WalletAccount @relation(fields: [accountId], references: [id])
+  amount    Decimal       @db.Decimal(18, 6)
+  createdAt DateTime      @default(now())
+  @@unique([eventId, accountId])
+}
+model DemoNumber {
+  id      String @id @default(cuid())
+  service String
+  country String
+  number  String @unique
+  rate    Decimal @db.Decimal(10, 4)
+  terms   String
+}
+model Banner {
+  id      String  @id @default(cuid())
+  image   String
+  titleEn String  @default("")
+  titleAr String  @default("")
+  link    String  @default("")
+  active  Boolean @default(true)
+  order   Int
+}
+model SliderSetting {
+  id         Int     @id @default(1)
+  intervalMs Int     @default(4000)
+  speedMs    Int     @default(700)
+  effect     String  @default("slide")
+  height     Int     @default(220)
+  autoplay   Boolean @default(true)
+}
