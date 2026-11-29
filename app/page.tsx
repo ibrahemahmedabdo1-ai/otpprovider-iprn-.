@@ -1,48 +1,49 @@
 "use client";
-import { useEffect, useState } from "react";
-import BannerSlider from "./BannerSlider";
-const rows = {
-  SMS: [["Country A", "+000 100 0001", "$0.0450", "DLR Confirmed"]],
-  VOICE: [["Country B", "+000 200 0001", "$0.0300", "60/60"]],
-};
-export default function Home() {
-  const [ar, setAr] = useState(false);
-  const [svc, setSvc] = useState<"SMS" | "VOICE">("SMS");
-  const [paused, setPaused] = useState(false);
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setN((v) => v + 1), 1500);
-    return () => clearInterval(t);
-  }, [paused]);
-  const t = (en: string, a: string) => (ar ? a : en);
-  const btn = "rounded-lg border border-cyan-400/40 bg-white/5 px-4 py-2";
-  return (
-    <main dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "en"} className="mx-auto max-w-5xl p-4 space-y-6">
-      <header className="flex flex-wrap items-center gap-3">
-        <b className="me-auto text-cyan-300">otpprovider.iprn <small>Code Empire, Hong Kong</small></b>
-        {(["SMS", "VOICE"] as const).map((s) => (
-          <button key={s} aria-pressed={svc === s} onClick={() => setSvc(s)} className={`${btn} ${svc === s ? "!bg-blue-600" : ""}`}>
-            {s === "SMS" ? "Premium SMS" : "Voice IPRN"}
-          </button>))}
-        <button className={btn} onClick={() => setAr(!ar)}>{ar ? "EN" : "AR"}</button>
-      </header>
-      <h1 className="text-center text-4xl font-bold">{svc === "SMS" ? t("Premium SMS numbers", "أرقام الرسائل المميزة") : t("Voice IPRN numbers", "أرقام الصوت IPRN")}</h1>
-      <nav className="flex flex-wrap justify-center gap-3">
-        {[["Test Numbers", "أرقام الاختبار"], ["Available Numbers", "الأرقام المتاحة"], ["Hot Termination", "الأكثر طلباً"], ["New Termination", "الجديد"]].map(([en, a]) => (
-          <a key={en} href="#numbers" className={btn}>{t(en, a)}</a>))}
-      </nav>
-      <BannerSlider ar={ar} />
-      <div id="numbers" className="overflow-x-auto rounded-2xl border border-white/10 bg-white/5 backdrop-blur"><table className="w-full text-start">
-        <thead><tr>{[t("Country", "الدولة"), t("Number", "الرقم"), t("Payout", "العائد"), t("Terms", "الشروط")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-        <tbody>{rows[svc].map((r) => <tr key={r[1]} className="border-t border-white/10">{r.map((c, i) => <td key={i} className="p-2" dir="auto">{i ? c : `[DEMO] ${c}`}</td>)}</tr>)}</tbody>
-      </table></div>
-      <section className="rounded-xl border border-white/10 bg-white/5 p-4">
-        <p>{t("[DEMO] Simulated events, not real traffic or revenue", "[تجريبي] أحداث محاكاة وليست حركة أو إيرادات حقيقية")}</p>
-        <p className="text-3xl text-cyan-300">{n} / ${(n * 0.045).toFixed(3)}</p>
-        <button className={btn} onClick={() => setPaused(!paused)}>{paused ? t("Resume", "استئناف") : t("Pause", "إيقاف مؤقت")}</button>
-      </section>
-      <footer className="text-sm opacity-70">© 2026 otpprovider.iprn — Code Empire. All rights reserved.</footer>
-    </main>
-  );
-}
+import { useMemo, useState } from "react";
+type Service = "SMS" | "VOICE";
+type Category = "ALL" | "TEST" | "HOT" | "NEW";
+type CountryRow = { country:string; flag:string; dial:string; sample:string; sms:[string,string,string]; voice:[string,string,string]; tags:Category[]; quality:string };
+const inventory:CountryRow[] = [
+{country:"United States",flag:"🇺🇸",dial:"+1",sample:"+1 202 ••• 0101",sms:["$0.045","$0.280","$1.050"],voice:["$0.035","$0.210","$0.790"],tags:["TEST","HOT"],quality:"Premium route"},
+{country:"United Kingdom",flag:"🇬🇧",dial:"+44",sample:"+44 7700 ••• 123",sms:["$0.052","$0.320","$1.200"],voice:["$0.041","$0.245","$0.920"],tags:["TEST","HOT"],quality:"Premium route"},
+{country:"Germany",flag:"🇩🇪",dial:"+49",sample:"+49 151 ••• 4821",sms:["$0.048","$0.295","$1.110"],voice:["$0.038","$0.225","$0.850"],tags:["NEW"],quality:"Standard route"},
+{country:"France",flag:"🇫🇷",dial:"+33",sample:"+33 6 •••• 2841",sms:["$0.046","$0.285","$1.070"],voice:["$0.036","$0.215","$0.810"],tags:["TEST"],quality:"Standard route"},
+{country:"Canada",flag:"🇨🇦",dial:"+1",sample:"+1 416 ••• 0188",sms:["$0.043","$0.265","$0.990"],voice:["$0.034","$0.205","$0.770"],tags:["HOT"],quality:"Premium route"},
+{country:"Australia",flag:"🇦🇺",dial:"+61",sample:"+61 4•• ••• 629",sms:["$0.058","$0.355","$1.330"],voice:["$0.046","$0.275","$1.040"],tags:["NEW"],quality:"Standard route"},
+{country:"Netherlands",flag:"🇳🇱",dial:"+31",sample:"+31 6 •••• 7192",sms:["$0.049","$0.300","$1.130"],voice:["$0.039","$0.230","$0.870"],tags:["TEST"],quality:"Standard route"},
+{country:"Spain",flag:"🇪🇸",dial:"+34",sample:"+34 6•• •• 9021",sms:["$0.044","$0.270","$1.010"],voice:["$0.035","$0.205","$0.780"],tags:[],quality:"Standard route"},
+{country:"Italy",flag:"🇮🇹",dial:"+39",sample:"+39 3•• ••• 5710",sms:["$0.047","$0.290","$1.090"],voice:["$0.037","$0.220","$0.830"],tags:["NEW"],quality:"Standard route"},
+{country:"Sweden",flag:"🇸🇪",dial:"+46",sample:"+46 7• ••• 3812",sms:["$0.055","$0.335","$1.260"],voice:["$0.044","$0.260","$0.980"],tags:[],quality:"Premium route"},
+{country:"Norway",flag:"🇳🇴",dial:"+47",sample:"+47 4•• •• 883",sms:["$0.057","$0.350","$1.310"],voice:["$0.045","$0.270","$1.020"],tags:[],quality:"Standard route"},
+{country:"Poland",flag:"🇵🇱",dial:"+48",sample:"+48 5•• ••• 147",sms:["$0.039","$0.240","$0.900"],voice:["$0.031","$0.185","$0.700"],tags:["HOT"],quality:"Standard route"},
+{country:"Romania",flag:"🇷🇴",dial:"+40",sample:"+40 7•• ••• 204",sms:["$0.037","$0.225","$0.850"],voice:["$0.029","$0.175","$0.660"],tags:["NEW"],quality:"Standard route"},
+{country:"Turkey",flag:"🇹🇷",dial:"+90",sample:"+90 5•• ••• 6012",sms:["$0.041","$0.250","$0.940"],voice:["$0.033","$0.195","$0.740"],tags:["TEST"],quality:"Standard route"},
+{country:"United Arab Emirates",flag:"🇦🇪",dial:"+971",sample:"+971 5• ••• 8012",sms:["$0.062","$0.380","$1.430"],voice:["$0.049","$0.295","$1.110"],tags:["HOT"],quality:"Premium route"},
+{country:"Saudi Arabia",flag:"🇸🇦",dial:"+966",sample:"+966 5• ••• 4280",sms:["$0.059","$0.360","$1.350"],voice:["$0.047","$0.280","$1.050"],tags:["NEW"],quality:"Standard route"},
+{country:"Egypt",flag:"🇪🇬",dial:"+20",sample:"+20 10 •••• 5621",sms:["$0.034","$0.205","$0.770"],voice:["$0.027","$0.160","$0.600"],tags:["TEST"],quality:"Standard route"},
+{country:"South Africa",flag:"🇿🇦",dial:"+27",sample:"+27 7• ••• 1190",sms:["$0.042","$0.255","$0.960"],voice:["$0.033","$0.195","$0.740"],tags:[],quality:"Standard route"},
+{country:"India",flag:"🇮🇳",dial:"+91",sample:"+91 98••• ••210",sms:["$0.031","$0.190","$0.710"],voice:["$0.025","$0.150","$0.560"],tags:["HOT"],quality:"Standard route"},
+{country:"Singapore",flag:"🇸🇬",dial:"+65",sample:"+65 8••• 0192",sms:["$0.053","$0.325","$1.220"],voice:["$0.042","$0.245","$0.930"],tags:["NEW"],quality:"Premium route"}
+];
+const categories:{id:Category;en:string;ar:string}[]=[{id:"ALL",en:"All numbers",ar:"كل الأرقام"},{id:"TEST",en:"Test routes",ar:"مسارات الاختبار"},{id:"HOT",en:"Hot termination",ar:"الأكثر طلباً"},{id:"NEW",en:"New termination",ar:"المسارات الجديدة"}];
+function SignalArtwork(){return <div className="signal-art" aria-hidden="true"><div className="signal-orbit orbit-one"/><div className="signal-orbit orbit-two"/><div className="signal-orbit orbit-three"/><div className="signal-core"><span>IP</span><b>NETWORK</b></div><span className="signal-node node-one">SMS</span><span className="signal-node node-two">VOICE</span><span className="signal-node node-three">GLOBAL</span><span className="signal-node node-four">24/7</span></div>}
+export default function Home(){
+const [ar,setAr]=useState(false);const [service,setService]=useState<Service>("SMS");const [category,setCategory]=useState<Category>("ALL");const [search,setSearch]=useState("");const [period,setPeriod]=useState<"daily"|"weekly"|"monthly">("daily");
+const t=(en:string,arabic:string)=>ar?arabic:en;
+const filtered=useMemo(()=>inventory.filter(row=>category==="ALL"||row.tags.includes(category)).filter(row=>(row.country+" "+row.dial).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>a.dial.localeCompare(b.dial)||a.country.localeCompare(b.country)),[category,search]);
+const periodIndex=period==="daily"?0:period==="weekly"?1:2;
+return <main dir={ar?"rtl":"ltr"} lang={ar?"ar":"en"} className="site-shell">
+<div className="announcement"><span className="live-dot"/> {t("Global messaging & voice connectivity","اتصال عالمي لخدمات الرسائل والمكالمات")} <span className="announcement-separator">•</span> {t("Explore our demo inventory","استكشف قائمة الأرقام التجريبية")}</div>
+<header className="site-header"><a href="#" className="brand" aria-label="NexCall home"><span className="brand-mark"><span/><span/><span/></span><span className="brand-name">NEX<span>CALL</span><small>SMS & VOICE NETWORK</small></span></a><nav className="desktop-nav"><a href="#services">{t("Services","الخدمات")}</a><a href="#inventory">{t("Number inventory","الأرقام")}</a><a href="#how-it-works">{t("How it works","كيف نعمل")}</a></nav><div className="header-actions"><button className="language-button" onClick={()=>setAr(!ar)}>{ar?"EN":"عربي"}</button><a className="header-cta" href="#inventory">{t("Explore routes","استكشف المسارات")} <span>↗</span></a></div></header>
+<section className="hero-section"><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line"/> {t("GLOBAL TELECOM CONNECTIVITY","اتصال اتصالات عالمي")}</div><h1>{t("Your gateway to","بوابتك إلى")} <span>{t("global messaging","الرسائل العالمية")}</span> {t("& voice routes.","ومسارات المكالمات.")}</h1><p>{t("Explore premium SMS and international voice termination routes through one clear, streamlined platform built for partners and telecom professionals.","استكشف مسارات الرسائل المميزة والمكالمات الدولية عبر منصة واضحة وسهلة الاستخدام، مصممة للشركاء والمتخصصين في الاتصالات.")}</p><div className="hero-actions"><a href="#inventory" className="primary-button">{t("Browse number inventory","تصفح الأرقام")} <span>↗</span></a><a href="#how-it-works" className="secondary-button">{t("How it works","كيف تعمل المنصة")}</a></div><div className="hero-trust"><div className="trust-avatars"><span>🌐</span><span>📡</span><span>🔐</span></div><div><strong>{t("Built for telecom partners","مصممة لشركاء الاتصالات")}</strong><small>{t("Clear routes · Transparent terms · Partner-first","مسارات واضحة · شروط شفافة · أولوية للشركاء")}</small></div></div></div><div className="hero-visual"><div className="visual-glow"/><SignalArtwork/><div className="visual-caption"><span className="caption-pulse"/> {t("NETWORK OVERVIEW","نظرة عامة على الشبكة")} <b>DEMO</b></div></div><div className="hero-bottom-line"><span>01 / 03</span><div/><span>{t("CONNECTING MARKETS","ربط الأسواق")}</span></div></section>
+<section className="metrics-strip"><div><strong>20<span>+</span></strong><small>{t("Demo countries","دولة تجريبية")}</small></div><div><strong>2</strong><small>{t("Core services","خدمتان أساسيتان")}</small></div><div><strong>3</strong><small>{t("Pricing periods","فترات تسعير")}</small></div><div><strong>24<span>/7</span></strong><small>{t("Platform access","إتاحة المنصة")}</small></div><p>{t("Illustrative figures only — not live network or availability statistics.","أرقام توضيحية فقط — وليست إحصاءات شبكة أو توافر مباشر.")}</p></section>
+<section id="services" className="services-section section-wrap"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> {t("OUR SERVICES","خدماتنا")}</div><h2>{t("One platform. Two powerful services.","منصة واحدة. خدمتان أساسيتان.")}</h2></div><p>{t("Choose the service you need and explore the available demo routes.","اختر الخدمة التي تحتاجها واستكشف المسارات التجريبية.")}</p></div><div className="service-cards"><button className={"service-card "+(service==="SMS"?"selected":"")} onClick={()=>{setService("SMS");document.getElementById("inventory")?.scrollIntoView({behavior:"smooth"});}}><span className="service-icon sms-icon">✉</span><span className="service-card-top">{t("MESSAGING","الرسائل")}</span><strong>Premium SMS</strong><p>{t("SMS termination routes with country-level visibility, sample pricing and test-route indicators.","مسارات رسائل SMS مع عرض الدول والأسعار التوضيحية ومؤشرات الاختبار.")}</p><span className="service-link">{t("Explore SMS routes","استكشف مسارات SMS")} ↗</span></button><button className={"service-card "+(service==="VOICE"?"selected":"")} onClick={()=>{setService("VOICE");document.getElementById("inventory")?.scrollIntoView({behavior:"smooth"});}}><span className="service-icon voice-icon">◖))</span><span className="service-card-top">{t("INTERNATIONAL VOICE","المكالمات الدولية")}</span><strong>Voice / IPRN</strong><p>{t("International voice route listings with clear billing periods and route classifications.","قوائم مسارات المكالمات الدولية مع فترات تسعير وتصنيفات واضحة.")}</p><span className="service-link">{t("Explore voice routes","استكشف مسارات المكالمات")} ↗</span></button></div></section>
+<section id="inventory" className="inventory-section section-wrap"><div className="section-heading inventory-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> {t("ROUTE DIRECTORY","دليل المسارات")}</div><h2>{t("Explore global routes","استكشف المسارات العالمية")}</h2><p>{t("Compare illustrative rates by country and service. All entries below are sample data.","قارن الأسعار التوضيحية حسب الدولة والخدمة. جميع البيانات أدناه تجريبية.")}</p></div><div className="demo-stamp"><span className="live-dot"/> {t("DEMO INVENTORY","بيانات تجريبية")}</div></div>
+<div className="inventory-toolbar"><div className="service-switch" role="group" aria-label="Choose service"><button className={service==="SMS"?"active":""} onClick={()=>setService("SMS")}>✉ Premium SMS</button><button className={service==="VOICE"?"active":""} onClick={()=>setService("VOICE")}>◖)) Voice IPRN</button></div><label className="search-box"><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t("Search country or calling code","ابحث عن دولة أو كود الاتصال")}/><kbd>⌘ K</kbd></label></div>
+<div className="inventory-filters"><div className="category-tabs">{categories.map(item=><button key={item.id} className={category===item.id?"active":""} onClick={()=>setCategory(item.id)}>{t(item.en,item.ar)}{item.id==="ALL"&&<span>{inventory.length}</span>}</button>)}</div><div className="period-switch"><span>{t("Rate period","فترة السعر")}</span>{(["daily","weekly","monthly"] as const).map(p=><button key={p} onClick={()=>setPeriod(p)} className={period===p?"active":""}>{t(p==="daily"?"Daily":p==="weekly"?"Weekly":"Monthly",p==="daily"?"يومي":p==="weekly"?"أسبوعي":"شهري")}</button>)}</div></div>
+<div className="table-shell"><div className="table-topline"><span>{t("COUNTRY & ROUTE","الدولة والمسار")}</span><span>{t("SAMPLE NUMBER","رقم تجريبي")}</span><span>{t("CALLING CODE","كود الدولة")}</span><span>{t("RATE","السعر")}</span><span>{t("ROUTE TYPE","نوع المسار")}</span></div>{filtered.length?filtered.map(row=>{const rates=service==="SMS"?row.sms:row.voice;return <div className="route-row" key={row.country}><div className="country-cell"><span className="flag">{row.flag}</span><div><strong>{row.country}</strong><small>{service==="SMS"?"Premium SMS":"Voice / IPRN"}</small></div></div><code className="sample-number">{row.sample}</code><span className="dial-code">{row.dial}</span><div className="rate-cell"><strong>{rates[periodIndex]}</strong><small>/{period==="daily"?t("day","يوم"):period==="weekly"?t("week","أسبوع"):t("month","شهر")}</small></div><div className="route-type"><span className={"quality-dot "+(row.quality==="Premium route"?"premium":"")}/>{t(row.quality,row.quality==="Premium route"?"مسار مميز":"مسار قياسي")}{row.tags.includes("TEST")&&<b>TEST</b>}</div></div>}) : <div className="empty-state">{t("No demo routes match your search.","لا توجد مسارات تجريبية تطابق البحث.")}</div>}<div className="table-footer"><span>{t("Showing","عرض")} <strong>{filtered.length}</strong> {t("of","من")} {inventory.length} {t("demo countries","دولة تجريبية")}</span><span>{t("Sample data · Not bookable · Rates are illustrative","بيانات تجريبية · غير قابلة للحجز · الأسعار للتوضيح")}</span></div></div>
+<div className="inventory-note"><span>ⓘ</span><p>{t("Important: country flags, masked numbers and sample rates are for layout preview only. They do not represent live routes, confirmed capacity, supplier offers or bookable inventory. Final rates and availability must be configured and verified by the platform administrator.","تنبيه: أعلام الدول والأرقام المخفية والأسعار المعروضة للتجربة البصرية فقط. ولا تمثل مسارات حقيقية أو سعة مؤكدة أو عروض موردين أو أرقامًا قابلة للحجز. يجب ضبط الأسعار والتوافر النهائي والتحقق منهما بواسطة إدارة المنصة.")}</p></div></section>
+<section id="how-it-works" className="workflow-section"><div className="section-wrap"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> {t("SIMPLE WORKFLOW","خطوات واضحة")}</div><h2>{t("From discovery to delivery.","من اختيار المسار إلى التنفيذ.")}</h2></div><p>{t("A straightforward partner journey, designed around clarity and verified activity.","رحلة واضحة للشركاء، مبنية على الشفافية والتحقق من التنفيذ.")}</p></div><div className="workflow-grid"><article><span>01</span><div className="workflow-icon">⌕</div><h3>{t("Explore routes","استكشف المسارات")}</h3><p>{t("Review countries, service types and indicative pricing.","راجع الدول وأنواع الخدمات والأسعار التوضيحية.")}</p></article><article><span>02</span><div className="workflow-icon">▤</div><h3>{t("Request a test","اطلب اختبارًا")}</h3><p>{t("Check route eligibility and test conditions with the team.","تحقق من أهلية المسار وشروط الاختبار مع الفريق.")}</p></article><article><span>03</span><div className="workflow-icon">✓</div><h3>{t("Verify activity","تحقق من التنفيذ")}</h3><p>{t("Usage and billing should rely on verified delivery or call records.","يجب أن يعتمد الاستخدام والفوترة على إثبات تسليم أو سجلات مكالمات موثوقة.")}</p></article></div></div></section>
+<section className="partner-cta section-wrap"><div><div className="eyebrow"><span className="eyebrow-line"/> {t("PARTNER WITH US","كن شريكًا معنا")}</div><h2>{t("Build stronger connections across markets.","عزز اتصالك بالأسواق حول العالم.")}</h2><p>{t("A focused platform experience for telecom partners, with SMS and voice routes in one place.","تجربة منصة مخصصة لشركاء الاتصالات، تجمع مسارات الرسائل والمكالمات في مكان واحد.")}</p></div><a href="#inventory" className="primary-button">{t("Explore the platform","استكشف المنصة")} <span>↗</span></a></section>
+<footer className="site-footer"><a href="#" className="brand footer-brand"><span className="brand-mark"><span/><span/><span/></span><span className="brand-name">NEX<span>CALL</span><small>SMS & VOICE NETWORK</small></span></a><p>{t("Global SMS and voice route discovery for telecom partners.","منصة لاستكشاف مسارات الرسائل والمكالمات لشركاء الاتصالات.")}</p><div className="footer-bottom"><span>© 2026 NexCall. {t("All rights reserved.","جميع الحقوق محفوظة.")}</span><span>{t("Demo experience · Not live inventory","واجهة تجريبية · ليست أرقامًا مباشرة")}</span></div></footer>
+</main>}
