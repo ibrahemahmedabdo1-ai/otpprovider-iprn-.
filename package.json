@@ -21,12 +21,12 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "tailwindcss": "^3.4",
-    "postcss": "^8",
+    "postcss": "^8.5.23",
     "autoprefixer": "^10"
   },
   "overrides": {
     "deepmerge-ts": "^8.0.0",
     "effect": "^3.22.1",
-    "postcss": "^8.5.23"
+    "postcss": "$postcss"
   }
 }
