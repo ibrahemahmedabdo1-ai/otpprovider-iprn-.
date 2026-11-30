@@ -16,6 +16,6 @@ async function main() {
       create: { email, role, verified: true, passwordHash: hashPassword(password) },
     });
   }
-  // No demo clients, wallet credits, banners, sample numbers or test routes are seeded.
+  // Only controlled admin and support identities are provisioned.
 }
 main().finally(() => db.$disconnect());
