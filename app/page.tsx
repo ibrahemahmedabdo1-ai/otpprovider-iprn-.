@@ -75,7 +75,8 @@ export default function Home() {
     );
   }, [search]);
 
-  const totalRanges = (items:Route[]) => items.reduce((sum,item)=>sum+item.ranges,0);\n  const voiceRate = (value:string, factor:number) => "$" + (Number(value.slice(1)) * 0.82 * factor).toFixed(3);
+  const totalRanges = (items:Route[]) => items.reduce((sum,item)=>sum+item.ranges,0);
+  const voiceRate = (value:string, factor:number) => "$" + (Number(value.slice(1)) * 0.82 * factor).toFixed(3);
 
   return (
     <main className="home" dir={ar?"rtl":"ltr"} lang={language}>
