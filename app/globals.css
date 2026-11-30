@@ -102,3 +102,67 @@
 .public-home .brand-name small{font-size:7px}
 
 .auth-preview .auth-terms{display:flex!important;align-items:center;gap:9px!important;font-size:10px!important;line-height:1.6;color:#9eb4c8!important}.auth-preview .auth-terms input{width:15px!important;height:15px;accent-color:#167e92;flex:0 0 auto}
+
+/* Warm editorial paper theme for the public-facing OTPProvider homepage */
+.public-home.site-shell{background-color:#f7f6f2;background-image:linear-gradient(to right,rgba(22,32,51,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(22,32,51,.028) 1px,transparent 1px);background-size:44px 44px;color:#162033}
+.public-home .announcement{background:#efece6;color:#475569;border-bottom:1px solid #e2ddd3}
+.public-home .announcement-separator{color:#0f766e}
+.public-home .site-header{background:rgba(247,246,242,.94);border-bottom:1px solid #e2ddd3}
+.public-home .brand-mark{background:#fff;border:1px solid #d8d2c5}
+.public-home .brand-name{color:#162033}
+.public-home .brand-name>span{color:#0f766e}
+.public-home .brand-name small{color:#64748b}
+.public-home .desktop-nav{color:#475569}
+.public-home .desktop-nav a:hover{color:#0f766e}
+.public-home .language-button{border-color:#d8d2c5;color:#162033;background:#fff}
+.public-home .header-cta,.public-home .primary-button{background:#0f766e;border:1px solid #0f766e;color:#fff;box-shadow:0 8px 22px rgba(15,118,110,.15)}
+.public-home .header-cta:hover,.public-home .primary-button:hover{background:#115e59}
+.public-home .public-hero{margin-top:24px;min-height:500px;padding:56px 58px 56px;background:#fff;border:1px solid #e2ddd3;border-radius:24px;box-shadow:0 12px 36px rgba(22,32,51,.07)}
+.public-home .eyebrow{color:#0f766e}
+.public-home .eyebrow-line{background:#0f766e}
+.public-home .hero-copy h1{color:#162033}
+.public-home .hero-copy h1 span{background:none;color:#0f766e;-webkit-text-fill-color:#0f766e}
+.public-home .hero-copy>p{color:#475569}
+.public-home .secondary-button{border-color:#d8d2c5;color:#162033;background:#f7f6f2}
+.public-home .hero-trust strong{color:#162033}
+.public-home .hero-trust small{color:#64748b}
+.public-home .trust-symbol{border-color:rgba(15,118,110,.2);background:rgba(15,118,110,.08);color:#0f766e}
+.public-home .visual-glow{background:rgba(15,118,110,.12)}
+.public-home .signal-orbit{border-color:rgba(15,118,110,.23)}
+.public-home .signal-core{background:linear-gradient(145deg,#162033,#0f766e);border-color:rgba(15,118,110,.5);box-shadow:0 0 55px rgba(15,118,110,.18),inset 0 0 25px rgba(255,255,255,.08)}
+.public-home .signal-core span{color:#fff}
+.public-home .signal-core b{color:#d5f2ed}
+.public-home .signal-node{background:#fff;border-color:#e2ddd3;color:#162033;box-shadow:0 8px 25px rgba(22,32,51,.1)}
+.public-home .visual-caption{color:#475569}
+.public-home .visual-caption b{color:#0f766e;border-color:rgba(15,118,110,.25)}
+.public-home .caption-pulse{background:#0f766e;box-shadow:0 0 10px rgba(15,118,110,.4)}
+.public-home .hero-bottom-line{color:#64748b}
+.public-home .hero-bottom-line div{background:#e2ddd3}
+.public-home .public-services .section-heading h2,.public-home .public-workflow .section-heading h2,.public-home .partner-cta h2{color:#162033}
+.public-home .section-heading>p{color:#475569}
+.public-home .public-service-cards .service-card{background:#fff;border:1px solid #e2ddd3;color:#162033;box-shadow:0 6px 20px rgba(22,32,51,.035)}
+.public-home .public-service-cards .service-card:hover{border-color:rgba(15,118,110,.4);box-shadow:0 14px 30px rgba(22,32,51,.08)}
+.public-home .service-icon{background:#e7f2ef;color:#0f766e}
+.public-home .service-icon.voice-icon{background:#fff0e9;color:#e05a2b}
+.public-home .service-card-top{color:#64748b}
+.public-home .service-card>strong{color:#162033}
+.public-home .service-card p{color:#475569}
+.public-home .service-link{color:#0f766e}
+.public-home .public-workflow{background:#efece6;border-block:1px solid #e2ddd3}
+.public-home .workflow-grid article{background:#fff;border-color:#e2ddd3}
+.public-home .workflow-grid article>span{color:#94a3b8}
+.public-home .workflow-icon{background:rgba(15,118,110,.09);color:#0f766e}
+.public-home .workflow-grid h3{color:#162033}
+.public-home .workflow-grid p{color:#475569}
+.public-home .public-cta p{color:#475569}
+.public-home .public-footer{background:#efece6;border-top:1px solid #e2ddd3}
+.public-home .footer-brand-block>p{color:#475569}
+.public-home .footer-column h4{color:#64748b}
+.public-home .footer-column>a{color:#334155}
+.public-home .footer-column>a:hover{color:#0f766e}
+.public-home .footer-bottom{border-top-color:#ddd7cb;color:#64748b}
+@media(max-width:600px){
+ .public-home .public-hero{margin:16px 14px 0;padding:34px 22px 48px;border-radius:18px}
+ .public-home .public-hero .hero-copy h1{font-size:38px}
+ .public-home .public-hero .signal-node{font-size:8px}
+}
