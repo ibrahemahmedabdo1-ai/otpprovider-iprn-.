@@ -75,7 +75,7 @@ export default function Home() {
     );
   }, [search]);
 
-  const totalRanges = (items:Route[]) => items.reduce((sum,item)=>sum+item.ranges,0);
+  const totalRanges = (items:Route[]) => items.reduce((sum,item)=>sum+item.ranges,0);\n  const voiceRate = (value:string, factor:number) => "$" + (Number(value.slice(1)) * 0.82 * factor).toFixed(3);
 
   return (
     <main className="home" dir={ar?"rtl":"ltr"} lang={language}>
@@ -133,8 +133,8 @@ export default function Home() {
           const items=filtered(category.key);
           return <section className="table-section" id={category.key+"-table"} key={category.key}>
             <div className="table-section-heading"><div><span className="section-eyebrow">{category.key==="hot"?"01 / HOT ROUTES":category.key==="new"?"02 / NEW ROUTES":"03 / TEST ROUTES"}</span><h3>{t(category.title,category.key==="hot"?"هوت ترمنيشين":category.key==="new"?"نيو ترمنيشين":"أرقام الاختبار")}</h3></div><span className="range-total"><strong>{totalRanges(items).toLocaleString("en-US")}</strong> {t("total ranges","إجمالي الرينجات")}</span></div>
-            <div className="table-scroll"><table><thead><tr><th>#</th><th>{t("COUNTRY","الدولة")}</th><th>{t("NUMBER","الرقم")}</th><th>{t("CODE","الكود")}</th>{(service==="sms"||service==="both")&&<th>SMS / DAY</th>}{(service==="voice"||service==="both")&&<th>VOICE / DAY</th>}<th>{t("WEEKLY","أسبوعي")}</th><th>{t("MONTHLY","شهري")}</th><th>{t("RANGES","الرينجات")}</th></tr></thead>
-              <tbody>{items.map((row,index)=><tr key={row.country}><td className="row-number">{String(index+1).padStart(2,"0")}</td><td><span className="country-name"><b>{row.flag}</b><strong>{row.country}</strong></span></td><td><code>{row.number}</code></td><td className="dial-code">{row.code}</td>{(service==="sms"||service==="both")&&<td className="price">{row.daily}</td>}{(service==="voice"||service==="both")&&<td className="price">{(Number(row.daily.slice(1))*0.82).toFixed(3).replace(/^/,"$")}</td>}<td className="price">{row.weekly}</td><td className="price">{row.monthly}</td><td><span className="range-count">{row.ranges.toLocaleString("en-US")}</span></td></tr>)}</tbody>
+            <div className="table-scroll"><table><thead><tr><th>#</th><th>{t("COUNTRY","الدولة")}</th><th>{t("NUMBER","الرقم")}</th><th>{t("CODE","الكود")}</th>{(service==="sms"||service==="both")&&<><th>SMS / DAY</th><th>SMS / WEEK</th><th>SMS / MONTH</th></>}{(service==="voice"||service==="both")&&<><th>VOICE / DAY</th><th>VOICE / WEEK</th><th>VOICE / MONTH</th></>}<th>{t("RANGES","الرينجات")}</th></tr></thead>
+              <tbody>{items.map((row,index)=><tr key={row.country}><td className="row-number">{String(index+1).padStart(2,"0")}</td><td><span className="country-name"><b>{row.flag}</b><strong>{row.country}</strong></span></td><td><code>{row.number}</code></td><td className="dial-code">{row.code}</td>{(service==="sms"||service==="both")&&<><td className="price">{row.daily}</td><td className="price">{row.weekly}</td><td className="price">{row.monthly}</td></>}{(service==="voice"||service==="both")&&<><td className="price">{voiceRate(row.daily,1)}</td><td className="price">{voiceRate(row.daily,7)}</td><td className="price">{voiceRate(row.daily,30)}</td></>}<td><span className="range-count">{row.ranges.toLocaleString("en-US")}</span></td></tr>)}</tbody>
             </table>{items.length===0&&<div className="empty-results">{t("No matching sample routes.","لا توجد مسارات تجريبية مطابقة.")}</div>}</div>
             <div className="table-summary"><span>{t("Showing","عرض")} <b>{items.length}</b> {t("sample countries","دول تجريبية")}</span><span>{t("Total sample ranges","إجمالي الرينجات التجريبية")}: <b>{totalRanges(items).toLocaleString("en-US")}</b></span></div>
           </section>;
