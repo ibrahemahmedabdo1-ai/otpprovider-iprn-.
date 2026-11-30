@@ -19,8 +19,7 @@ const rows:Item[]=[
 {country:"Egypt",flag:"🇪🇬",code:"+20",number:"+20 10 •••• 5621",sms:"$0.034",voice:"$0.027",tag:"TEST"},
 {country:"South Africa",flag:"🇿🇦",code:"+27",number:"+27 7• ••• 1190",sms:"$0.042",voice:"$0.033",tag:"NEW"},
 {country:"India",flag:"🇮🇳",code:"+91",number:"+91 98••• ••210",sms:"$0.031",voice:"$0.025",tag:"HOT"},
-{country:"Singapore",flag:"🇸🇬",code:"+65",number:"+65 8••• 0192",sms:"$0.053",voice:"$0.042",tag:"NEW"}
-];
+{country:"Singapore",flag:"🇸🇬",code:"+65",number:"+65 8••• 0192",sms:"$0.053",voice:"$0.042",tag:"NEW"},
 {country:"Japan",flag:"🇯🇵",code:"+81",number:"+81 90 •••• 2840",sms:"$0.056",voice:"$0.044",tag:"NEW"},
 {country:"Brazil",flag:"🇧🇷",code:"+55",number:"+55 11 9•••• 6210",sms:"$0.038",voice:"$0.030",tag:"HOT"},
 {country:"Mexico",flag:"🇲🇽",code:"+52",number:"+52 55 •••• 8041",sms:"$0.040",voice:"$0.032",tag:"TEST"},
