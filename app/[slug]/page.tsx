@@ -7,11 +7,11 @@ const pages:Record<string,{title:string;subtitle:string;kind:"auth"|"service";de
   numbers:{title:"Route directory",subtitle:"International SMS and voice route enquiries.",kind:"service",description:"Current route availability and commercial rates are shared with approved partners after verification."},
   sms:{title:"International SMS & OTP",subtitle:"Business messaging and verification traffic.",kind:"service",description:"Discuss A2P SMS and OTP requirements, destination coverage, sender requirements and delivery reporting with the partner team."},
   voice:{title:"International Voice / IPRN",subtitle:"International voice termination enquiries.",kind:"service",description:"Discuss destination coverage, CLI requirements, routing specifications, test procedures and commercial terms with the partner team."},
-  "hot-termination":{title:"Hot Termination",subtitle:"Popular destination route enquiries.",kind:"service",description:"The public website does not display invented traffic rankings or route availability. Contact the partner team for verified destinations and current capacity."},
+  "hot-termination":{title:"Hot Termination",subtitle:"Popular destination route enquiries.",kind:"service",description:"Popular destination requests are reviewed with the partner team. Current capacity is confirmed only after route verification."},
   "new-termination":{title:"New Termination",subtitle:"New destination and route onboarding.",kind:"service",description:"New routes are reviewed and shared only after technical and commercial verification."},
   "test-numbers":{title:"Route testing",subtitle:"Request a controlled route test.",kind:"service",description:"Test endpoints are provisioned for approved partners after account and route verification."},
   "partner-portal":{title:"Partner onboarding",subtitle:"Start a business partnership enquiry.",kind:"service",description:"Tell us which service you need—SMS / OTP or Voice / IPRN—and the destinations, expected traffic profile and technical requirements. Partner access and route information are subject to review."},
-  support:{title:"Partner support",subtitle:"Support for account and connectivity enquiries.",kind:"service",description:"For account access, route testing or technical questions, sign in to your partner account or submit a partner enquiry so the request can be reviewed."},
+  support:{title:"Partner support",subtitle:"Support for account and connectivity enquiries.",kind:"service",description:"For account access, route testing or technical questions, sign in to your partner account or request partner access so the team can review your requirements."},
 };
 export default async function SectionPage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
