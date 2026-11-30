@@ -19,25 +19,25 @@ function mask(value: string) {
 
 function parseNumbers(source: string) {
   const rows = source.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const candidates: string[] = [];
-  for (const row of rows) {
-    const cells = row.split(/[;,\t]/).map(cell => cell.trim().replace(/^["']|["']$/g, ""));
-    const phoneColumn = cells.findIndex(cell => /^(phone|mobile|number|telephone|msisdn)$/i.test(cell));
-    const cell = phoneColumn >= 0 ? cells[phoneColumn] : cells.find(value => /^\+?[0-9().\s-]{7,24}$/.test(value));
-    if (!cell || /^(phone|mobile|number|telephone|msisdn)$/i.test(cell)) continue;
-    const normalized = cell.replace(/[().\s-]/g, "");
-    candidates.push(normalized);
-  }
+  const split = (line: string) => line.split(/[;,\t]/).map(cell => cell.trim().replace(/^["']|["']$/g, ""));
+  const first = rows[0] ? split(rows[0]) : [];
+  const headerIndex = first.findIndex(cell => /^(phone|mobile|number|telephone|msisdn)$/i.test(cell));
+  const hasHeader = headerIndex >= 0;
+  const dataRows = hasHeader ? rows.slice(1) : rows;
   const unique = new Set<string>();
   const valid: string[] = [];
   let duplicates = 0;
   let invalid = 0;
-  for (const value of candidates) {
-    if (!/^\+[1-9]\d{7,14}$/.test(value)) { invalid++; continue; }
-    if (unique.has(value)) { duplicates++; continue; }
-    unique.add(value); valid.push(value);
+  for (const row of dataRows) {
+    const cells = split(row);
+    const cell = hasHeader ? cells[headerIndex] : cells.find(value => /^\+?[0-9().\s-]{7,24}$/.test(value));
+    if (!cell) { invalid++; continue; }
+    const normalized = cell.replace(/[().\s-]/g, "");
+    if (!/^\+[1-9]\d{7,14}$/.test(normalized)) { invalid++; continue; }
+    if (unique.has(normalized)) { duplicates++; continue; }
+    unique.add(normalized); valid.push(normalized);
   }
-  return { total: candidates.length, valid, invalid, duplicates };
+  return { total: dataRows.length, valid, invalid, duplicates };
 }
 
 export async function POST(req: Request) {
