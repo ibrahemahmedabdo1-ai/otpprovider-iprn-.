@@ -61,6 +61,7 @@ export async function POST(req: Request) {
     return fail("Unknown action");
   } catch (e) {
     if (e instanceof Error && e.message === "RATE") return fail("Please wait before requesting another code", 429);
+    if (e instanceof Error && e.message === "MAIL_NOT_CONFIGURED") return fail("Email verification is not configured yet. Please contact the partner team.", 503);
     console.error(e);
     return fail("Request failed", 500);
   }
