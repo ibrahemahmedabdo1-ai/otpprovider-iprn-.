@@ -21,6 +21,17 @@ const rows:Item[]=[
 {country:"India",flag:"🇮🇳",code:"+91",number:"+91 98••• ••210",sms:"$0.031",voice:"$0.025",tag:"HOT"},
 {country:"Singapore",flag:"🇸🇬",code:"+65",number:"+65 8••• 0192",sms:"$0.053",voice:"$0.042",tag:"NEW"}
 ];
+{country:"Japan",flag:"🇯🇵",code:"+81",number:"+81 90 •••• 2840",sms:"$0.056",voice:"$0.044",tag:"NEW"},
+{country:"Brazil",flag:"🇧🇷",code:"+55",number:"+55 11 9•••• 6210",sms:"$0.038",voice:"$0.030",tag:"HOT"},
+{country:"Mexico",flag:"🇲🇽",code:"+52",number:"+52 55 •••• 8041",sms:"$0.040",voice:"$0.032",tag:"TEST"},
+{country:"Norway",flag:"🇳🇴",code:"+47",number:"+47 4•• •• 319",sms:"$0.061",voice:"$0.048",tag:"NEW"},
+{country:"Denmark",flag:"🇩🇰",code:"+45",number:"+45 2• •• 7841",sms:"$0.054",voice:"$0.043",tag:"HOT"},
+{country:"Belgium",flag:"🇧🇪",code:"+32",number:"+32 4•• •• 1802",sms:"$0.047",voice:"$0.037",tag:"NEW"},
+{country:"Switzerland",flag:"🇨🇭",code:"+41",number:"+41 7• ••• 9012",sms:"$0.064",voice:"$0.051",tag:"TEST"},
+{country:"Malaysia",flag:"🇲🇾",code:"+60",number:"+60 1• ••• 7620",sms:"$0.036",voice:"$0.028",tag:"HOT"},
+{country:"Indonesia",flag:"🇮🇩",code:"+62",number:"+62 8••• ••• 5012",sms:"$0.033",voice:"$0.026",tag:"NEW"},
+{country:"Portugal",flag:"🇵🇹",code:"+351",number:"+351 9•• ••• 641",sms:"$0.043",voice:"$0.034",tag:"TEST"}
+];
 const slides=[
 {eyebrow:"GLOBAL SMS CONNECTIVITY",title:"Reach markets. Connect people.",copy:"Explore international SMS termination routes with clear country listings and partner-focused service information.",art:"slide-sms"},
 {eyebrow:"INTERNATIONAL VOICE",title:"Voice routes without borders.",copy:"Discover international voice and IPRN route categories through one streamlined telecom platform.",art:"slide-voice"},
