@@ -62,7 +62,7 @@ export default function Home() {
 
     <section id="how-it-works" className="workflow-section public-workflow">
       <div className="section-wrap">
-        <div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line"/>{t("PARTNER ONBOARDING", "الانضمام كشريك")}</span><h2>{t("A transparent path to connectivity.", "خطوات واضحة لبدء الربط.")}</h2></div><p>{t("No invented inventory, sample numbers or unverified performance claims. Route details are shared through the partner process.", "لا نعرض مخزونًا مختلقًا أو أرقامًا تجريبية أو مؤشرات أداء غير موثقة. يتم مشاركة تفاصيل المسارات من خلال إجراءات الشراكة.")}</p></div>
+        <div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line"/>{t("PARTNER ONBOARDING", "الانضمام كشريك")}</span><h2>{t("A transparent path to connectivity.", "خطوات واضحة لبدء الربط.")}</h2></div><p>{t("Route availability and commercial details are shared only after technical and partner verification.", "لا نعرض مخزونًا مختلقًا أو أرقامًا تجريبية أو مؤشرات أداء غير موثقة. يتم مشاركة تفاصيل المسارات من خلال إجراءات الشراكة.")}</p></div>
         <div className="workflow-grid">
           <article><span>01</span><div className="workflow-icon">♙</div><h3>{t("Partner enquiry", "طلب شراكة")}</h3><p>{t("Tell us about your company, traffic profile and required service.", "عرّفنا بشركتك وطبيعة الترافيك والخدمة المطلوبة.")}</p></article>
           <article><span>02</span><div className="workflow-icon">✓</div><h3>{t("Verification & scope", "التحقق وتحديد النطاق")}</h3><p>{t("The requested routes, technical details and commercial terms are reviewed.", "تتم مراجعة المسارات المطلوبة والتفاصيل الفنية والشروط التجارية.")}</p></article>
