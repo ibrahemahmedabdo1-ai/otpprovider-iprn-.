@@ -82,3 +82,21 @@
  .public-home .public-workflow{padding:65px 0}
  .public-home .public-footer .footer-main{grid-template-columns:1fr 1fr}
 }
+
+.auth-preview form{display:grid;gap:14px;margin-top:18px}
+.auth-preview .auth-mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px;background:#081421;border:1px solid rgba(150,184,220,.16);border-radius:8px}
+.auth-preview .auth-mode-tabs button{padding:9px 5px;background:transparent;color:#91a8bf;border:0;border-radius:6px;font-size:10px}
+.auth-preview .auth-mode-tabs button.active{background:#18384c;color:#c8f5f5}
+.auth-preview form>button{padding:12px;border:0;border-radius:7px;background:#167e92;color:white;font-size:12px;font-weight:700}
+.auth-preview form>button:disabled{opacity:.55;cursor:not-allowed}
+.auth-preview form>button.auth-back{background:transparent;border:1px solid rgba(150,184,220,.2);color:#9db2c7}
+.auth-preview .auth-error{margin:0;color:#ff9e8f;font-size:11px}
+.auth-preview .auth-instruction{font-size:11px;line-height:1.7;color:#a6c3d6}
+.auth-preview .auth-result{padding:18px;border:1px solid rgba(79,224,160,.2);border-radius:9px;background:rgba(79,224,160,.06)}
+.auth-preview .auth-result strong{color:#a6e4c8}
+.auth-preview .auth-result p{font-size:11px;line-height:1.7;color:#a6bfd1}
+.auth-preview .auth-result a,.section-actions a{color:#74e1e8;font-size:11px}
+.section-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.section-placeholder{margin-top:24px}
+.section-page-card>p{line-height:1.8}
+.public-home .brand-name small{font-size:7px}
