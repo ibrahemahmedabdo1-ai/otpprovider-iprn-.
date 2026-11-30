@@ -11,13 +11,14 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const [phase,setPhase]=useState<"form"|"verify"|"done">("form");
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
+  const [accepted,setAccepted]=useState(false);
   const [error,setError]=useState("");
   const [activeMode,setActiveMode]=useState<Mode>(mode);
   const t=(en:string,ar:string)=>en;
   async function submit(action:string,extra:Record<string,unknown>={}) {
     setBusy(true);setError("");setMessage("");
     try {
-      const response=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,email,password,confirm,code,challengeId,terms:true,...extra})});
+      const response=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,email,password,confirm,code,challengeId,terms:activeMode==="register"?accepted:true,...extra})});
       const data=await response.json().catch(()=>({}));
       if(!response.ok) throw new Error(data.error||"Request failed. Please try again.");
       return data;
@@ -28,7 +29,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     e.preventDefault();
     const action=activeMode==="forgot"?"forgot":activeMode;
     const data=await submit(action);
-    if(data?.challengeId){setChallengeId(data.challengeId);setPhase("verify");setMessage("A verification code has been requested. Check your email; codes expire after 5 minutes.");}
+    if(data?.challengeId){setChallengeId(data.challengeId);setPhase("verify");setMessage(activeMode==="forgot"?"If this email belongs to an active account, a reset code will be sent. Codes expire after 5 minutes.":"A verification code has been requested. Check your email; codes expire after 5 minutes.");}
   }
   async function verifyStep(e:React.FormEvent) {
     e.preventDefault();
@@ -44,7 +45,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       if(data?.ok){setPhase("done");setMessage("Your password has been updated. Please sign in.");}
     }
   }
-  function changeMode(next:Mode){setActiveMode(next);setPhase("form");setError("");setMessage("");setPassword("");setConfirm("");setCode("");setChallengeId("");}
+  function changeMode(next:Mode){setActiveMode(next);setPhase("form");setError("");setMessage("");setPassword("");setConfirm("");setCode("");setChallengeId("");setAccepted(false);}
   return <div className="auth-preview">
     <div className="auth-mode-tabs">
       <button type="button" className={activeMode==="login"?"active":""} onClick={()=>changeMode("login")}>Sign in</button>
@@ -54,7 +55,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     {phase==="done"?<div className="auth-result"><strong>Request completed</strong><p>{message}</p><a href="/login">Continue to sign in ↗</a></div>:phase==="form"?<form onSubmit={start}>
       <label>Email address<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com"/></label>
       {activeMode!=="forgot"&&<label>Password<input type="password" required minLength={10} autoComplete={activeMode==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 10 characters"/></label>}
-      {activeMode==="register"&&<label>Confirm password<input type="password" required minLength={10} value={confirm} onChange={e=>setConfirm(e.target.value)} placeholder="Repeat your password"/></label>}
+      {activeMode==="register"&&<><label>Confirm password<input type="password" required minLength={10} value={confirm} onChange={e=>setConfirm(e.target.value)} placeholder="Repeat your password"/></label><label className="auth-terms"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)}/> I agree to the platform terms and acceptable-use policy.</label></>}
       {error&&<p className="auth-error" role="alert">{error}</p>}
       <button type="submit" disabled={busy}>{busy?"Please wait…":activeMode==="login"?"Continue to verification":activeMode==="register"?"Create account":"Request reset code"}</button>
       <small>For security, sign-in and account changes require an email verification code.</small>
