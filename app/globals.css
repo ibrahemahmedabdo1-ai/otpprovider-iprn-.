@@ -57,7 +57,7 @@
 .public-home .public-header{max-width:1240px}
 .public-home .public-header .desktop-nav{gap:28px}
 .public-home .public-header .header-actions{display:flex;align-items:center;gap:10px}
-.public-home .public-header .header-cta{display:none}
+.public-home .public-header .header-cta{display:inline-flex;align-items:center}
 .public-home .public-trust{gap:12px}
 .public-home .trust-symbol{width:32px;height:32px;border:1px solid rgba(85,217,232,.28);border-radius:9px;display:grid;place-items:center;color:var(--cyan);background:rgba(85,217,232,.08);font-size:19px}
 .public-home .public-hero{min-height:540px}
