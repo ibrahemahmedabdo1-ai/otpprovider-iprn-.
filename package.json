@@ -1,4 +1,32 @@
-{"name":"otpprovider-iprn","private":true,
-"scripts":{"dev":"next dev","build":"prisma generate && next build","db:push":"prisma db push","vercel-build":"prisma generate && prisma db push && tsx prisma/seed.ts && next build","db:seed":"tsx prisma/seed.ts"},
-"dependencies":{"@prisma/client":"^6","next":"^15.5.0","react":"^19","react-dom":"^19"},
-"devDependencies":{"prisma":"^6","tsx":"^4","typescript":"^5","@types/node":"^22","@types/react":"^19","tailwindcss":"^3.4","postcss":"^8","autoprefixer":"^10"}}
+{
+  "name": "otpprovider-iprn",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "db:push": "prisma db push",
+    "vercel-build": "prisma generate && next build",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6",
+    "next": "^15.5.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "prisma": "^6",
+    "tsx": "^4",
+    "typescript": "^5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "tailwindcss": "^3.4",
+    "postcss": "^8.5.23",
+    "autoprefixer": "^10"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.1",
+    "postcss": "$postcss"
+  }
+}
