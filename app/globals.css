@@ -47,3 +47,38 @@
 .footer-bottom{margin-top:0}
 @media(max-width:800px){.footer-main{grid-template-columns:1.4fr 1fr 1fr;gap:25px}.footer-brand-block{grid-column:1/-1}}
 @media(max-width:560px){.footer-main{grid-template-columns:1fr 1fr;gap:25px 18px}.footer-brand-block{grid-column:1/-1}.route-price{min-width:120px}.route-price small{font-size:8px}}
+
+/* Public production-facing homepage */
+.public-home .brand-mark i{width:3px;border-radius:4px;background:var(--cyan);display:block}
+.public-home .brand-mark i:nth-child(1){height:10px}.public-home .brand-mark i:nth-child(2){height:19px}.public-home .brand-mark i:nth-child(3){height:14px}
+.public-home .brand-name{letter-spacing:.04em;font-size:14px}
+.public-home .brand-name>span{color:var(--cyan)}
+.public-home .brand-name small{letter-spacing:.14em}
+.public-home .public-header{max-width:1240px}
+.public-home .public-header .desktop-nav{gap:28px}
+.public-home .public-header .header-actions{display:flex;align-items:center;gap:10px}
+.public-home .public-header .header-cta{display:none}
+.public-home .public-trust{gap:12px}
+.public-home .trust-symbol{width:32px;height:32px;border:1px solid rgba(85,217,232,.28);border-radius:9px;display:grid;place-items:center;color:var(--cyan);background:rgba(85,217,232,.08);font-size:19px}
+.public-home .public-hero{min-height:540px}
+.public-home .public-services{padding-top:30px}
+.public-home .public-service-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.public-home .public-service-cards .service-card{display:block;text-decoration:none}
+.public-home .public-workflow{padding:82px 0}
+.public-home .public-cta{padding-top:78px;padding-bottom:78px}
+.public-home .public-footer{max-width:1184px}
+.public-home .public-footer .brand-mark{flex-shrink:0}
+.public-home .public-footer .footer-main{grid-template-columns:1.6fr 1fr 1fr 1fr}
+.public-home .footer-bottom{margin-top:0}
+@media(max-width:850px){
+ .public-home .public-service-cards{grid-template-columns:1fr 1fr}
+ .public-home .public-header .desktop-nav{gap:14px}
+ .public-home .public-header .desktop-nav a{font-size:10px}
+}
+@media(max-width:600px){
+ .public-home .public-header .desktop-nav{display:none}
+ .public-home .public-service-cards{grid-template-columns:1fr}
+ .public-home .public-hero{padding-top:55px}
+ .public-home .public-workflow{padding:65px 0}
+ .public-home .public-footer .footer-main{grid-template-columns:1fr 1fr}
+}
