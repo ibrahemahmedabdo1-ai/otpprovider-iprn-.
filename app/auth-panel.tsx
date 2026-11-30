@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type Mode = "login" | "register" | "forgot";
 export default function AuthPanel({ mode }: { mode: Mode }) {
@@ -24,7 +24,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
     } catch(e) {setError(e instanceof Error?e.message:"Request failed");return null;}
     finally {setBusy(false);}
   }
-  async function start(e:React.FormEvent) {
+  async function start(e:FormEvent) {
     e.preventDefault();
     const action=activeMode==="forgot"?"forgot":activeMode;
     const data=await submit(action);
