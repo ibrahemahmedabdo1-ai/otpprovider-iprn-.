@@ -1,59 +1,89 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
-type Item={country:string;flag:string;code:string;number:string;sms:string;voice:string;tag:"HOT"|"NEW"|"TEST"};
-const rows:Item[]=[
-{country:"United States",flag:"🇺🇸",code:"+1",number:"+1 202 ••• 0101",sms:"$0.045",voice:"$0.035",tag:"HOT"},
-{country:"United Kingdom",flag:"🇬🇧",code:"+44",number:"+44 7700 ••• 123",sms:"$0.052",voice:"$0.041",tag:"HOT"},
-{country:"Germany",flag:"🇩🇪",code:"+49",number:"+49 151 ••• 4821",sms:"$0.048",voice:"$0.038",tag:"NEW"},
-{country:"France",flag:"🇫🇷",code:"+33",number:"+33 6 •••• 2841",sms:"$0.046",voice:"$0.036",tag:"TEST"},
-{country:"Canada",flag:"🇨🇦",code:"+1",number:"+1 416 ••• 0188",sms:"$0.043",voice:"$0.034",tag:"HOT"},
-{country:"Australia",flag:"🇦🇺",code:"+61",number:"+61 4•• ••• 629",sms:"$0.058",voice:"$0.046",tag:"NEW"},
-{country:"Netherlands",flag:"🇳🇱",code:"+31",number:"+31 6 •••• 7192",sms:"$0.049",voice:"$0.039",tag:"TEST"},
-{country:"Spain",flag:"🇪🇸",code:"+34",number:"+34 6•• •• 9021",sms:"$0.044",voice:"$0.035",tag:"NEW"},
-{country:"Italy",flag:"🇮🇹",code:"+39",number:"+39 3•• ••• 5710",sms:"$0.047",voice:"$0.037",tag:"HOT"},
-{country:"Sweden",flag:"🇸🇪",code:"+46",number:"+46 7• ••• 3812",sms:"$0.055",voice:"$0.044",tag:"NEW"},
-{country:"Poland",flag:"🇵🇱",code:"+48",number:"+48 5•• ••• 147",sms:"$0.039",voice:"$0.031",tag:"TEST"},
-{country:"Turkey",flag:"🇹🇷",code:"+90",number:"+90 5•• ••• 6012",sms:"$0.041",voice:"$0.033",tag:"HOT"},
-{country:"United Arab Emirates",flag:"🇦🇪",code:"+971",number:"+971 5• ••• 8012",sms:"$0.062",voice:"$0.049",tag:"NEW"},
-{country:"Saudi Arabia",flag:"🇸🇦",code:"+966",number:"+966 5• ••• 4280",sms:"$0.059",voice:"$0.047",tag:"HOT"},
-{country:"Egypt",flag:"🇪🇬",code:"+20",number:"+20 10 •••• 5621",sms:"$0.034",voice:"$0.027",tag:"TEST"},
-{country:"South Africa",flag:"🇿🇦",code:"+27",number:"+27 7• ••• 1190",sms:"$0.042",voice:"$0.033",tag:"NEW"},
-{country:"India",flag:"🇮🇳",code:"+91",number:"+91 98••• ••210",sms:"$0.031",voice:"$0.025",tag:"HOT"},
-{country:"Singapore",flag:"🇸🇬",code:"+65",number:"+65 8••• 0192",sms:"$0.053",voice:"$0.042",tag:"NEW"},
-{country:"Japan",flag:"🇯🇵",code:"+81",number:"+81 90 •••• 2840",sms:"$0.056",voice:"$0.044",tag:"NEW"},
-{country:"Brazil",flag:"🇧🇷",code:"+55",number:"+55 11 9•••• 6210",sms:"$0.038",voice:"$0.030",tag:"HOT"},
-{country:"Mexico",flag:"🇲🇽",code:"+52",number:"+52 55 •••• 8041",sms:"$0.040",voice:"$0.032",tag:"TEST"},
-{country:"Norway",flag:"🇳🇴",code:"+47",number:"+47 4•• •• 319",sms:"$0.061",voice:"$0.048",tag:"NEW"},
-{country:"Denmark",flag:"🇩🇰",code:"+45",number:"+45 2• •• 7841",sms:"$0.054",voice:"$0.043",tag:"HOT"},
-{country:"Belgium",flag:"🇧🇪",code:"+32",number:"+32 4•• •• 1802",sms:"$0.047",voice:"$0.037",tag:"NEW"},
-{country:"Switzerland",flag:"🇨🇭",code:"+41",number:"+41 7• ••• 9012",sms:"$0.064",voice:"$0.051",tag:"TEST"},
-{country:"Malaysia",flag:"🇲🇾",code:"+60",number:"+60 1• ••• 7620",sms:"$0.036",voice:"$0.028",tag:"HOT"},
-{country:"Indonesia",flag:"🇮🇩",code:"+62",number:"+62 8••• ••• 5012",sms:"$0.033",voice:"$0.026",tag:"NEW"},
-{country:"Portugal",flag:"🇵🇹",code:"+351",number:"+351 9•• ••• 641",sms:"$0.043",voice:"$0.034",tag:"TEST"}
+import { useState } from "react";
+
+const services = [
+  { id: "sms", icon: "✉", title: "International SMS", ar: "رسائل SMS الدولية", desc: "A2P messaging and OTP termination options for business and platform traffic.", descAr: "حلول إنهاء رسائل A2P ورموز OTP لحركة الأعمال والمنصات.", href: "/sms" },
+  { id: "voice", icon: "◖))", title: "International Voice / IPRN", ar: "المكالمات الدولية و IPRN", desc: "International voice termination and IPRN route enquiries for approved partners.", descAr: "استفسارات مسارات إنهاء المكالمات الدولية وIPRN للشركاء المعتمدين.", href: "/voice" },
+  { id: "testing", icon: "⌕", title: "Route Testing", ar: "اختبار المسارات", desc: "Request a route test and receive the test instructions after partner verification.", descAr: "اطلب اختبار المسار واستلم تعليمات الاختبار بعد التحقق من حساب الشريك.", href: "/test-numbers" },
 ];
-const slides=[
-{eyebrow:"GLOBAL SMS CONNECTIVITY",title:"Reach markets. Connect people.",copy:"Explore international SMS termination routes with clear country listings and partner-focused service information.",art:"slide-sms"},
-{eyebrow:"INTERNATIONAL VOICE",title:"Voice routes without borders.",copy:"Discover international voice and IPRN route categories through one streamlined telecom platform.",art:"slide-voice"},
-{eyebrow:"BUILT FOR PARTNERS",title:"Your telecom network starts here.",copy:"Browse sample routes, request route testing and connect with our partner team.",art:"slide-partner"}
-];
-const quick=[["All Numbers","/numbers","▦"],["SMS Routes","/sms","✉"],["Voice / IPRN","/voice","◖))"],["Hot Termination","/hot-termination","↗"],["New Termination","/new-termination","✦"],["Test Numbers","/test-numbers","⌕"],["Partner Portal","/partner-portal","♙"],["Contact Support","/support","◌"]];
-function RouteTable({service,items}:{service:"SMS"|"VOICE";items:Item[]}){return <div className="route-table"><div className="route-table-head"><span>COUNTRY</span><span>NUMBER SAMPLE</span><span>CALLING CODE</span><span>RATE / DAY</span><span>STATUS</span></div>{items.map(x=><div className="route-table-row" key={service+x.country}><div className="route-country"><b>{x.flag}</b><strong>{x.country}</strong></div><code>{x.number}</code><span>{x.code}</span><div className="route-price"><strong>{service==="SMS"?x.sms:x.voice}</strong><small> / day</small><small> · {service==="SMS"?"$"+(Number(x.sms.slice(1))*7).toFixed(3):"$"+(Number(x.voice.slice(1))*7).toFixed(3)} / week</small><small> · {service==="SMS"?"$"+(Number(x.sms.slice(1))*30).toFixed(3):"$"+(Number(x.voice.slice(1))*30).toFixed(3)} / month</small></div><span className={"route-tag "+x.tag.toLowerCase()}>{x.tag}</span></div>)}{!items.length&&<p className="no-routes">No sample routes in this category yet.</p>}</div>}
-function DualTables({title,description,items}:{title:string;description:string;items:Item[]}){return <section className="directory-section"><div className="directory-title"><div><span className="section-kicker">ROUTE DIRECTORY</span><h2>{title}</h2><p>{description}</p></div><span className="demo-label">● DEMO DATA</span></div><div className="dual-tables"><article><div className="table-title"><span className="table-service-icon">✉</span><div><h3>SMS TERMINATION</h3><p>Sample SMS routes and daily rates</p></div></div><RouteTable service="SMS" items={items}/></article><article><div className="table-title"><span className="table-service-icon voice">◖))</span><div><h3>VOICE / IPRN</h3><p>Sample voice routes and daily rates</p></div></div><RouteTable service="VOICE" items={items}/></article></div></section>}
-export default function Home(){
-const [ar,setAr]=useState(false),[slide,setSlide]=useState(0),[search,setSearch]=useState("");
-useEffect(()=>{const id=setInterval(()=>setSlide(s=>(s+1)%slides.length),6000);return()=>clearInterval(id)},[]);
-const t=(en:string,ara:string)=>ar?ara:en;
-const filtered=useMemo(()=>rows.filter(x=>(x.country+" "+x.code).toLowerCase().includes(search.toLowerCase())),[search]);
-return <main dir={ar?"rtl":"ltr"} lang={ar?"ar":"en"} className="site-shell">
-<div className="announcement"><i/> {t("GLOBAL SMS & INTERNATIONAL VOICE NETWORK","شبكة الرسائل والمكالمات الدولية")} <span>•</span> {t("Partner-focused telecom platform","منصة اتصالات مخصصة للشركاء")}</div>
-<header className="site-header"><a href="/" className="brand"><span className="brand-mark"><i/><i/><i/></span><span className="brand-name">NEX<span>CALL</span><small>SMS & VOICE NETWORK</small></span></a><nav className="desktop-nav"><a href="/login">{t("Login","تسجيل الدخول")}</a><a href="/forgot-password">{t("Forgot password?","نسيت كلمة المرور؟")}</a><a href="/register" className="register-link">{t("New user / Register","مستخدم جديد")}</a></nav><a href="/partner-portal" className="header-portal">{t("Partner Portal","بوابة الشركاء")} ↗</a></header>
-<div className="language-bar"><span>{t("Choose your language","اختر اللغة")}</span><div><button className={!ar?"selected":""} onClick={()=>setAr(false)}>🇬🇧 English</button><button className={ar?"selected":""} onClick={()=>setAr(true)}>🇪🇬 العربية</button></div></div>
-<section className="quick-access"><div className="quick-heading"><span className="section-kicker">{t("QUICK ACCESS","وصول سريع")}</span><small>{t("Every service opens on its own page","كل خدمة تفتح في صفحة مستقلة")}</small></div><div className="quick-grid">{quick.map(([label,href,ico])=><a href={href} key={href}><span>{ico}</span><b>{t(label,({"All Numbers":"كل الأرقام","SMS Routes":"مسارات SMS","Voice / IPRN":"المكالمات IPRN","Hot Termination":"هوت ترمنيشين","New Termination":"نيو ترمنيشين","Test Numbers":"أرقام الاختبار","Partner Portal":"بوابة الشركاء","Contact Support":"الدعم الفني"} as Record<string,string>)[label]||label)}</b><i>↗</i></a>)}</div></section>
-<section className={"banner-slider "+slides[slide].art}><div className="banner-copy"><span className="section-kicker">{slides[slide].eyebrow}</span><h1>{t(slides[slide].title,["وصول عالمي. اتصال بلا حدود.","مسارات مكالمات دولية.","شبكتك للاتصالات تبدأ هنا."][slide])}</h1><p>{t(slides[slide].copy,["استكشف مسارات رسائل SMS الدولية مع عرض واضح للدول والخدمات.","اكتشف تصنيفات مسارات المكالمات الدولية وIPRN من خلال منصة واحدة.","تصفح المسارات التجريبية واطلب اختبار المسارات وتواصل مع فريق الشركاء."][slide])}</p><div className="banner-actions"><a href="/numbers" className="primary-button">{t("Explore all routes","استكشف كل المسارات")} ↗</a><a href="/register" className="banner-secondary">{t("Create partner account","إنشاء حساب شريك")}</a></div></div><div className="banner-art"><div className="banner-globe">◎</div><span className="art-chip chip-a">SMS / API</span><span className="art-chip chip-b">VOICE</span><span className="art-chip chip-c">GLOBAL ROUTES</span></div><div className="slide-controls"><span>0{slide+1} / 0{slides.length}</span><div>{slides.map((s,i)=><button key={s.art} aria-label={"Slide "+(i+1)} onClick={()=>setSlide(i)} className={slide===i?"active":""}/>)}</div><button className="slide-next" onClick={()=>setSlide(s=>(s+1)%slides.length)}>→</button></div></section>
-<div className="demo-warning">ⓘ {t("All listed numbers and prices are illustrative demo data only. They are not live, available for booking, or connected to a supplier.","جميع الأرقام والأسعار المعروضة بيانات تجريبية للتوضيح فقط، وليست أرقامًا مباشرة أو متاحة للحجز أو مرتبطة بمورد.")}</div>
-<div className="directory-tools"><div><span className="section-kicker">{t("GLOBAL INVENTORY","قائمة الأرقام العالمية")}</span><h2>{t("Find your destination","ابحث عن الدولة المطلوبة")}</h2></div><label>⌕ <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t("Search country or calling code","ابحث عن الدولة أو كود الاتصال")}/></label></div>
-<DualTables title={t("Hot Termination","هوت ترمنيشين")} description={t("Popular sample routes. Separate SMS and voice listings.","مسارات تجريبية مميزة، مع جدول مستقل للرسائل وجدول للمكالمات.")} items={filtered.filter(x=>x.tag==="HOT")}/>
-<DualTables title={t("New Termination","نيو ترمنيشين")} description={t("Recently added sample route categories, shown separately by service.","مسارات تجريبية مضافة حديثًا، مع فصل الرسائل عن المكالمات.")} items={filtered.filter(x=>x.tag==="NEW")}/>
-<DualTables title={t("Test Numbers","أرقام الاختبار")} description={t("Sample routes marked for test-flow design preview only.","مسارات تجريبية مخصصة لمعاينة تصميم صفحة الاختبار فقط.")} items={filtered.filter(x=>x.tag==="TEST")}/>
-<footer className="site-footer"><div className="footer-main"><div className="footer-brand-block"><a href="/" className="brand"><span className="brand-mark"><i/><i/><i/></span><span className="brand-name">NEX<span>CALL</span><small>SMS & VOICE NETWORK</small></span></a><p>{t("A partner-focused telecom platform for discovering international SMS and voice routes, requesting tests and connecting with route partners.","منصة اتصالات للشركاء لاستكشاف مسارات الرسائل والمكالمات الدولية وطلب الاختبارات والتواصل مع شركاء المسارات.")}</p><a className="footer-contact" href="/partner-portal">{t("Become a partner","انضم كشريك")} ↗</a></div><div className="footer-column"><h4>{t("PLATFORM","المنصة")}</h4><a href="/numbers">{t("All numbers","كل الأرقام")}</a><a href="/sms">Premium SMS</a><a href="/voice">Voice / IPRN</a><a href="/hot-termination">{t("Hot termination","هوت ترمنيشين")}</a></div><div className="footer-column"><h4>{t("PARTNERS","الشركاء")}</h4><a href="/new-termination">{t("New termination","نيو ترمنيشين")}</a><a href="/test-numbers">{t("Test numbers","أرقام الاختبار")}</a><a href="/partner-portal">{t("Partner portal","بوابة الشركاء")}</a><a href="/register">{t("Create account","إنشاء حساب")}</a></div><div className="footer-column"><h4>{t("HELP & ACCOUNT","المساعدة والحساب")}</h4><a href="/support">{t("Contact support","الدعم الفني")}</a><a href="/login">{t("Login","تسجيل الدخول")}</a><a href="/forgot-password">{t("Forgot password","نسيت كلمة المرور")}</a><span className="footer-status"><i/> {t("Demo interface available","الواجهة التجريبية متاحة")}</span></div></div><div className="footer-disclaimer">{t("Demo notice: displayed numbers and prices are illustrative only. They are not live inventory, guaranteed routes or booking offers.","تنبيه: الأرقام والأسعار المعروضة تجريبية للتوضيح فقط، وليست مخزونًا مباشرًا أو مسارات مضمونة أو عروض حجز.")}</div><div className="footer-bottom"><span>© 2026 NexCall. {t("All rights reserved.","جميع الحقوق محفوظة.")}</span><span>{t("SMS & International Voice Network","شبكة الرسائل والمكالمات الدولية")}</span></div></footer>
-</main>}
+
+export default function Home() {
+  const [ar, setAr] = useState(false);
+  const t = (en: string, ara: string) => ar ? ara : en;
+  return <main className="site-shell public-home" dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "en"}>
+    <div className="announcement"><span className="announcement-separator">◆</span>{t("GLOBAL SMS & INTERNATIONAL VOICE SERVICES", "خدمات الرسائل والمكالمات الدولية")}<span className="announcement-separator">•</span>{t("Partner enquiries welcome", "نرحب باستفسارات الشركاء")}</div>
+    <header className="site-header public-header">
+      <a href="/" className="brand" aria-label="OTPProvider IPRN home">
+        <span className="brand-mark"><i/><i/><i/></span>
+        <span className="brand-name">OTP<span>PROVIDER</span><small>.IPRN · GLOBAL CONNECTIVITY</small></span>
+      </a>
+      <nav className="desktop-nav">
+        <a href="#services">{t("Services", "الخدمات")}</a>
+        <a href="#how-it-works">{t("How it works", "كيف نعمل")}</a>
+        <a href="/support">{t("Contact", "تواصل معنا")}</a>
+      </nav>
+      <div className="header-actions">
+        <button className="language-button" onClick={() => setAr(!ar)}>{ar ? "English" : "العربية"}</button>
+        <a href="/login" className="header-cta">{t("Partner login", "دخول الشركاء")} <span>↗</span></a>
+      </div>
+    </header>
+
+    <section className="hero-section public-hero">
+      <div className="hero-copy">
+        <div className="eyebrow"><span className="eyebrow-line"/>{t("TELECOM CONNECTIVITY FOR BUSINESS", "حلول ربط الاتصالات للأعمال")}</div>
+        <h1>{t("Global routes. ", "مسارات دولية. ")}<span>{t("Clear connections.", "اتصال واضح.")}</span></h1>
+        <p>{t("A partner-focused platform for international SMS, OTP messaging and voice / IPRN services. Explore our service capabilities and request access to verified route information.", "منصة مخصصة للشركاء لخدمات الرسائل الدولية وOTP والمكالمات الصوتية وIPRN. تعرّف على خدماتنا واطلب الوصول إلى معلومات المسارات بعد التحقق.")}</p>
+        <div className="hero-actions">
+          <a href="/partner-portal" className="primary-button">{t("Partner with us", "ابدأ كشريك")} <span>↗</span></a>
+          <a href="#services" className="secondary-button">{t("Explore services", "استكشف الخدمات")}</a>
+        </div>
+        <div className="hero-trust public-trust">
+          <div className="trust-symbol">◎</div>
+          <div><strong>{t("Built around verified delivery", "نعتمد على إثبات التنفيذ")}</strong><small>{t("Operational status is shared only when verified.", "لا نعرض حالة تشغيل إلا بعد التحقق منها.")}</small></div>
+        </div>
+      </div>
+      <div className="hero-visual public-visual" aria-hidden="true">
+        <div className="visual-glow"/>
+        <div className="signal-art"><div className="signal-orbit orbit-one"/><div className="signal-orbit orbit-two"/><div className="signal-orbit orbit-three"/>
+          <div className="signal-core"><span>OTP</span><b>IPRN NETWORK</b></div>
+          <span className="signal-node node-one">SMS / A2P</span><span className="signal-node node-two">VOICE</span><span className="signal-node node-three">GLOBAL</span><span className="signal-node node-four">PARTNERS</span>
+        </div>
+        <div className="visual-caption"><span className="caption-pulse"/> {t("PARTNER CONNECTIVITY", "ربط الشركاء")} <b>IPRN</b></div>
+      </div>
+      <div className="hero-bottom-line"><span>OTP PROVIDER · IPRN</span><div/><span>{t("INTERNATIONAL SERVICES", "خدمات دولية")}</span></div>
+    </section>
+
+    <section id="services" className="section-wrap services-section public-services">
+      <div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line"/>{t("OUR SERVICES", "خدماتنا")}</span><h2>{t("One platform. Two core services.", "منصة واحدة. خدمتان أساسيتان.")}</h2></div><p>{t("Explore the service areas and contact our partner team for route scope, technical requirements and commercial terms.", "استكشف مجالات الخدمة وتواصل مع فريق الشركاء لمعرفة نطاق المسارات والمتطلبات الفنية والشروط التجارية.")}</p></div>
+      <div className="service-cards public-service-cards">
+        {services.map(s=><a className="service-card" href={s.href} key={s.id}><span className={"service-icon "+(s.id==="voice"?"voice-icon":"sms-icon")}>{s.icon}</span><span className="service-card-top">{s.id==="sms"?"01":s.id==="voice"?"02":"03"} / SERVICE</span><strong>{t(s.title,s.ar)}</strong><p>{t(s.desc,s.descAr)}</p><span className="service-link">{t("Explore service", "استكشف الخدمة")} ↗</span></a>)}
+      </div>
+    </section>
+
+    <section id="how-it-works" className="workflow-section public-workflow">
+      <div className="section-wrap">
+        <div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line"/>{t("PARTNER ONBOARDING", "الانضمام كشريك")}</span><h2>{t("A transparent path to connectivity.", "خطوات واضحة لبدء الربط.")}</h2></div><p>{t("No invented inventory, sample numbers or unverified performance claims. Route details are shared through the partner process.", "لا نعرض مخزونًا مختلقًا أو أرقامًا تجريبية أو مؤشرات أداء غير موثقة. يتم مشاركة تفاصيل المسارات من خلال إجراءات الشراكة.")}</p></div>
+        <div className="workflow-grid">
+          <article><span>01</span><div className="workflow-icon">♙</div><h3>{t("Partner enquiry", "طلب شراكة")}</h3><p>{t("Tell us about your company, traffic profile and required service.", "عرّفنا بشركتك وطبيعة الترافيك والخدمة المطلوبة.")}</p></article>
+          <article><span>02</span><div className="workflow-icon">✓</div><h3>{t("Verification & scope", "التحقق وتحديد النطاق")}</h3><p>{t("The requested routes, technical details and commercial terms are reviewed.", "تتم مراجعة المسارات المطلوبة والتفاصيل الفنية والشروط التجارية.")}</p></article>
+          <article><span>03</span><div className="workflow-icon">⇄</div><h3>{t("Testing & activation", "الاختبار والتفعيل")}</h3><p>{t("Testing and activation follow confirmation of route capability and delivery evidence.", "يتم الاختبار والتفعيل بعد تأكيد قدرة المسار وإثبات التنفيذ.")}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section className="section-wrap partner-cta public-cta">
+      <div><span className="eyebrow"><span className="eyebrow-line"/>{t("LET'S CONNECT", "لنتواصل")}</span><h2>{t("Looking for an international telecom partner?", "هل تبحث عن شريك اتصالات دولي؟")}</h2><p>{t("Contact the partner team to discuss SMS, OTP or international voice requirements.", "تواصل مع فريق الشركاء لمناقشة احتياجات SMS أو OTP أو المكالمات الدولية.")}</p></div>
+      <a href="/partner-portal" className="primary-button">{t("Start a partner enquiry", "ابدأ طلب الشراكة")} <span>↗</span></a>
+    </section>
+
+    <footer className="site-footer public-footer">
+      <div className="footer-main">
+        <div className="footer-brand-block"><a href="/" className="brand"><span className="brand-mark"><i/><i/><i/></span><span className="brand-name">OTP<span>PROVIDER</span><small>.IPRN · GLOBAL CONNECTIVITY</small></span></a><p>{t("International SMS, OTP and voice connectivity for business partners.", "خدمات ربط الرسائل الدولية وOTP والمكالمات الصوتية لشركاء الأعمال.")}</p></div>
+        <div className="footer-column"><h4>{t("SERVICES", "الخدمات")}</h4><a href="/sms">SMS / OTP</a><a href="/voice">Voice / IPRN</a><a href="/test-numbers">{t("Route testing", "اختبار المسارات")}</a></div>
+        <div className="footer-column"><h4>{t("PARTNERS", "الشركاء")}</h4><a href="/partner-portal">{t("Partner enquiry", "طلب شراكة")}</a><a href="/login">{t("Partner login", "دخول الشركاء")}</a><a href="/register">{t("Create account", "إنشاء حساب")}</a></div>
+        <div className="footer-column"><h4>{t("SUPPORT", "الدعم")}</h4><a href="/support">{t("Contact support", "تواصل مع الدعم")}</a><a href="/forgot-password">{t("Password recovery", "استعادة كلمة المرور")}</a></div>
+      </div>
+      <div className="footer-bottom"><span>© 2026 OTPProvider IPRN. {t("All rights reserved.", "جميع الحقوق محفوظة.")}</span><span>{t("International SMS & Voice Connectivity", "ربط خدمات الرسائل والمكالمات الدولية")}</span></div>
+    </footer>
+  </main>;
+}
