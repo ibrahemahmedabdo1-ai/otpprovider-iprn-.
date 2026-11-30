@@ -48,7 +48,7 @@ export default function Admin() {
   const move = (k: number) => { const a = [...banners]; [a[k - 1], a[k]] = [a[k], a[k - 1]]; setData({ ...data, banners: a }); };
   return (
     <main dir="rtl" className="mx-auto max-w-xl space-y-4 p-4">
-      <h1 className="text-2xl">التحكم في البانرات</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl">التحكم في البانرات</h1><a href="/admin/bulk-automation" className="rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-200">Smart Bulk Automation ↗</a></div>
       {([["intervalMs", "مدة عرض الصورة (مللي ثانية)"], ["speedMs", "سرعة الانتقال (مللي ثانية)"], ["height", "ارتفاع البانر (بكسل)"]] as const).map(([k, label]) => (
         <label key={k} className="block">{label}<input className={box} type="number" value={s[k]} onChange={(e) => set({ [k]: Number(e.target.value) })} /></label>))}
       <label className="block">الحركة<select className={box + " text-black"} value={s.effect} onChange={(e) => set({ effect: e.target.value })}><option value="slide">انزلاق</option><option value="fade">تلاشي</option></select></label>
