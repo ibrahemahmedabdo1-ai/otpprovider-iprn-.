@@ -17,7 +17,8 @@ export async function POST(req: Request) {
     if (b.action === "register") {
       if (!email.includes("@") || !strong || password !== b.confirm || b.terms !== true) return fail("Check the form fields");
       const u = await db.user.findUnique({ where: { email } });
-      return NextResponse.json({ challengeId: await issue(email, "REGISTER", !u?.verified, hashPassword(password)) });
+      if (u?.verified) return fail("An account already exists. Please sign in instead.", 409);
+      return NextResponse.json({ challengeId: await issue(email, "REGISTER", true, hashPassword(password)) });
     }
     if (b.action === "login") {
       const u = await db.user.findUnique({ where: { email } });
