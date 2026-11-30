@@ -5,6 +5,7 @@ import { db } from "./db";
 import { hmac, same } from "./crypto";
 
 export async function issue(email: string, purpose: Purpose, real: boolean, passwordHash?: string) {
+  if (real && (!process.env.RESEND_API_KEY || !process.env.MAIL_FROM)) throw new Error("MAIL_NOT_CONFIGURED");
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   const id = randomUUID();
   // Serializable: parallel requests cannot bypass the cooldown.
