@@ -1,59 +1,151 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
-type Item={country:string;flag:string;code:string;number:string;sms:string;voice:string;tag:"HOT"|"NEW"|"TEST"};
-const rows:Item[]=[
-{country:"United States",flag:"🇺🇸",code:"+1",number:"+1 202 ••• 0101",sms:"$0.045",voice:"$0.035",tag:"HOT"},
-{country:"United Kingdom",flag:"🇬🇧",code:"+44",number:"+44 7700 ••• 123",sms:"$0.052",voice:"$0.041",tag:"HOT"},
-{country:"Germany",flag:"🇩🇪",code:"+49",number:"+49 151 ••• 4821",sms:"$0.048",voice:"$0.038",tag:"NEW"},
-{country:"France",flag:"🇫🇷",code:"+33",number:"+33 6 •••• 2841",sms:"$0.046",voice:"$0.036",tag:"TEST"},
-{country:"Canada",flag:"🇨🇦",code:"+1",number:"+1 416 ••• 0188",sms:"$0.043",voice:"$0.034",tag:"HOT"},
-{country:"Australia",flag:"🇦🇺",code:"+61",number:"+61 4•• ••• 629",sms:"$0.058",voice:"$0.046",tag:"NEW"},
-{country:"Netherlands",flag:"🇳🇱",code:"+31",number:"+31 6 •••• 7192",sms:"$0.049",voice:"$0.039",tag:"TEST"},
-{country:"Spain",flag:"🇪🇸",code:"+34",number:"+34 6•• •• 9021",sms:"$0.044",voice:"$0.035",tag:"NEW"},
-{country:"Italy",flag:"🇮🇹",code:"+39",number:"+39 3•• ••• 5710",sms:"$0.047",voice:"$0.037",tag:"HOT"},
-{country:"Sweden",flag:"🇸🇪",code:"+46",number:"+46 7• ••• 3812",sms:"$0.055",voice:"$0.044",tag:"NEW"},
-{country:"Poland",flag:"🇵🇱",code:"+48",number:"+48 5•• ••• 147",sms:"$0.039",voice:"$0.031",tag:"TEST"},
-{country:"Turkey",flag:"🇹🇷",code:"+90",number:"+90 5•• ••• 6012",sms:"$0.041",voice:"$0.033",tag:"HOT"},
-{country:"United Arab Emirates",flag:"🇦🇪",code:"+971",number:"+971 5• ••• 8012",sms:"$0.062",voice:"$0.049",tag:"NEW"},
-{country:"Saudi Arabia",flag:"🇸🇦",code:"+966",number:"+966 5• ••• 4280",sms:"$0.059",voice:"$0.047",tag:"HOT"},
-{country:"Egypt",flag:"🇪🇬",code:"+20",number:"+20 10 •••• 5621",sms:"$0.034",voice:"$0.027",tag:"TEST"},
-{country:"South Africa",flag:"🇿🇦",code:"+27",number:"+27 7• ••• 1190",sms:"$0.042",voice:"$0.033",tag:"NEW"},
-{country:"India",flag:"🇮🇳",code:"+91",number:"+91 98••• ••210",sms:"$0.031",voice:"$0.025",tag:"HOT"},
-{country:"Singapore",flag:"🇸🇬",code:"+65",number:"+65 8••• 0192",sms:"$0.053",voice:"$0.042",tag:"NEW"},
-{country:"Japan",flag:"🇯🇵",code:"+81",number:"+81 90 •••• 2840",sms:"$0.056",voice:"$0.044",tag:"NEW"},
-{country:"Brazil",flag:"🇧🇷",code:"+55",number:"+55 11 9•••• 6210",sms:"$0.038",voice:"$0.030",tag:"HOT"},
-{country:"Mexico",flag:"🇲🇽",code:"+52",number:"+52 55 •••• 8041",sms:"$0.040",voice:"$0.032",tag:"TEST"},
-{country:"Norway",flag:"🇳🇴",code:"+47",number:"+47 4•• •• 319",sms:"$0.061",voice:"$0.048",tag:"NEW"},
-{country:"Denmark",flag:"🇩🇰",code:"+45",number:"+45 2• •• 7841",sms:"$0.054",voice:"$0.043",tag:"HOT"},
-{country:"Belgium",flag:"🇧🇪",code:"+32",number:"+32 4•• •• 1802",sms:"$0.047",voice:"$0.037",tag:"NEW"},
-{country:"Switzerland",flag:"🇨🇭",code:"+41",number:"+41 7• ••• 9012",sms:"$0.064",voice:"$0.051",tag:"TEST"},
-{country:"Malaysia",flag:"🇲🇾",code:"+60",number:"+60 1• ••• 7620",sms:"$0.036",voice:"$0.028",tag:"HOT"},
-{country:"Indonesia",flag:"🇮🇩",code:"+62",number:"+62 8••• ••• 5012",sms:"$0.033",voice:"$0.026",tag:"NEW"},
-{country:"Portugal",flag:"🇵🇹",code:"+351",number:"+351 9•• ••• 641",sms:"$0.043",voice:"$0.034",tag:"TEST"}
+
+import { useEffect, useMemo, useState } from "react";
+
+type Route = {
+  country: string; flag: string; code: string; number: string;
+  daily: string; weekly: string; monthly: string; ranges: number;
+};
+type Category = "hot" | "new" | "test";
+type Service = "sms" | "voice" | "both";
+
+const data: Record<Category, Route[]> = {
+  hot: [
+    {country:"United States",flag:"🇺🇸",code:"+1",number:"+1 202 ••• 0101",daily:"$0.045",weekly:"$0.315",monthly:"$1.350",ranges:1250},
+    {country:"United Kingdom",flag:"🇬🇧",code:"+44",number:"+44 7700 ••• 123",daily:"$0.052",weekly:"$0.364",monthly:"$1.560",ranges:840},
+    {country:"Canada",flag:"🇨🇦",code:"+1",number:"+1 416 ••• 0188",daily:"$0.043",weekly:"$0.301",monthly:"$1.290",ranges:610},
+    {country:"Italy",flag:"🇮🇹",code:"+39",number:"+39 3•• ••• 5710",daily:"$0.047",weekly:"$0.329",monthly:"$1.410",ranges:430},
+    {country:"Turkey",flag:"🇹🇷",code:"+90",number:"+90 5•• ••• 6012",daily:"$0.041",weekly:"$0.287",monthly:"$1.230",ranges:720},
+    {country:"Saudi Arabia",flag:"🇸🇦",code:"+966",number:"+966 5• ••• 4280",daily:"$0.059",weekly:"$0.413",monthly:"$1.770",ranges:390},
+    {country:"India",flag:"🇮🇳",code:"+91",number:"+91 98••• ••210",daily:"$0.031",weekly:"$0.217",monthly:"$0.930",ranges:1840},
+    {country:"Brazil",flag:"🇧🇷",code:"+55",number:"+55 11 9•••• 6210",daily:"$0.038",weekly:"$0.266",monthly:"$1.140",ranges:560},
+  ],
+  new: [
+    {country:"Germany",flag:"🇩🇪",code:"+49",number:"+49 151 ••• 4821",daily:"$0.048",weekly:"$0.336",monthly:"$1.440",ranges:520},
+    {country:"Australia",flag:"🇦🇺",code:"+61",number:"+61 4•• ••• 629",daily:"$0.058",weekly:"$0.406",monthly:"$1.740",ranges:310},
+    {country:"Spain",flag:"🇪🇸",code:"+34",number:"+34 6•• •• 9021",daily:"$0.044",weekly:"$0.308",monthly:"$1.320",ranges:470},
+    {country:"Sweden",flag:"🇸🇪",code:"+46",number:"+46 7• ••• 3812",daily:"$0.055",weekly:"$0.385",monthly:"$1.650",ranges:210},
+    {country:"United Arab Emirates",flag:"🇦🇪",code:"+971",number:"+971 5• ••• 8012",daily:"$0.062",weekly:"$0.434",monthly:"$1.860",ranges:260},
+    {country:"Japan",flag:"🇯🇵",code:"+81",number:"+81 90 •••• 2840",daily:"$0.056",weekly:"$0.392",monthly:"$1.680",ranges:350},
+    {country:"Indonesia",flag:"🇮🇩",code:"+62",number:"+62 8••• ••• 5012",daily:"$0.033",weekly:"$0.231",monthly:"$0.990",ranges:690},
+    {country:"Malaysia",flag:"🇲🇾",code:"+60",number:"+60 1• ••• 7620",daily:"$0.036",weekly:"$0.252",monthly:"$1.080",ranges:440},
+  ],
+  test: [
+    {country:"France",flag:"🇫🇷",code:"+33",number:"+33 6 •••• 2841",daily:"$0.046",weekly:"$0.322",monthly:"$1.380",ranges:95},
+    {country:"Netherlands",flag:"🇳🇱",code:"+31",number:"+31 6 •••• 7192",daily:"$0.049",weekly:"$0.343",monthly:"$1.470",ranges:80},
+    {country:"Poland",flag:"🇵🇱",code:"+48",number:"+48 5•• ••• 147",daily:"$0.039",weekly:"$0.273",monthly:"$1.170",ranges:115},
+    {country:"Egypt",flag:"🇪🇬",code:"+20",number:"+20 10 •••• 5621",daily:"$0.034",weekly:"$0.238",monthly:"$1.020",ranges:140},
+    {country:"Mexico",flag:"🇲🇽",code:"+52",number:"+52 55 •••• 8041",daily:"$0.040",weekly:"$0.280",monthly:"$1.200",ranges:90},
+    {country:"Switzerland",flag:"🇨🇭",code:"+41",number:"+41 7• ••• 9012",daily:"$0.064",weekly:"$0.448",monthly:"$1.920",ranges:65},
+    {country:"Portugal",flag:"🇵🇹",code:"+351",number:"+351 9•• ••• 641",daily:"$0.043",weekly:"$0.301",monthly:"$1.290",ranges:75},
+    {country:"South Africa",flag:"🇿🇦",code:"+27",number:"+27 7• ••• 1190",daily:"$0.042",weekly:"$0.294",monthly:"$1.260",ranges:105},
+  ],
+};
+
+const slides = [
+  {tag:"GLOBAL SMS CONNECTIVITY",title:"Connect to the world.",copy:"Explore international SMS routes with transparent sample pricing and country coverage.",className:"slide-sms"},
+  {tag:"INTERNATIONAL VOICE & IPRN",title:"Voice routes. Global reach.",copy:"Discover international voice route categories through one streamlined partner platform.",className:"slide-voice"},
+  {tag:"BUILT FOR TELECOM PARTNERS",title:"Your network starts here.",copy:"Browse route categories, review sample ranges and connect with our partner team.",className:"slide-partner"},
 ];
-const slides=[
-{eyebrow:"GLOBAL SMS CONNECTIVITY",title:"Reach markets. Connect people.",copy:"Explore international SMS termination routes with clear country listings and partner-focused service information.",art:"slide-sms"},
-{eyebrow:"INTERNATIONAL VOICE",title:"Voice routes without borders.",copy:"Discover international voice and IPRN route categories through one streamlined telecom platform.",art:"slide-voice"},
-{eyebrow:"BUILT FOR PARTNERS",title:"Your telecom network starts here.",copy:"Browse sample routes, request route testing and connect with our partner team.",art:"slide-partner"}
+
+const categories: {key:Category;title:string;sub:string}[] = [
+  {key:"hot",title:"Hot Termination",sub:"Popular route categories"},
+  {key:"new",title:"New Termination",sub:"Recently added route categories"},
+  {key:"test",title:"Test Numbers",sub:"Sample routes for testing"},
 ];
-const quick=[["All Numbers","/numbers","▦"],["SMS Routes","/sms","✉"],["Voice / IPRN","/voice","◖))"],["Hot Termination","/hot-termination","↗"],["New Termination","/new-termination","✦"],["Test Numbers","/test-numbers","⌕"],["Partner Portal","/partner-portal","♙"],["Contact Support","/support","◌"]];
-function RouteTable({service,items}:{service:"SMS"|"VOICE";items:Item[]}){return <div className="route-table"><div className="route-table-head"><span>COUNTRY</span><span>NUMBER SAMPLE</span><span>CALLING CODE</span><span>RATE / DAY</span><span>STATUS</span></div>{items.map(x=><div className="route-table-row" key={service+x.country}><div className="route-country"><b>{x.flag}</b><strong>{x.country}</strong></div><code>{x.number}</code><span>{x.code}</span><div className="route-price"><strong>{service==="SMS"?x.sms:x.voice}</strong><small> / day</small><small> · {service==="SMS"?"$"+(Number(x.sms.slice(1))*7).toFixed(3):"$"+(Number(x.voice.slice(1))*7).toFixed(3)} / week</small><small> · {service==="SMS"?"$"+(Number(x.sms.slice(1))*30).toFixed(3):"$"+(Number(x.voice.slice(1))*30).toFixed(3)} / month</small></div><span className={"route-tag "+x.tag.toLowerCase()}>{x.tag}</span></div>)}{!items.length&&<p className="no-routes">No sample routes in this category yet.</p>}</div>}
-function DualTables({title,description,items}:{title:string;description:string;items:Item[]}){return <section className="directory-section"><div className="directory-title"><div><span className="section-kicker">ROUTE DIRECTORY</span><h2>{title}</h2><p>{description}</p></div><span className="demo-label">● DEMO DATA</span></div><div className="dual-tables"><article><div className="table-title"><span className="table-service-icon">✉</span><div><h3>SMS TERMINATION</h3><p>Sample SMS routes and daily rates</p></div></div><RouteTable service="SMS" items={items}/></article><article><div className="table-title"><span className="table-service-icon voice">◖))</span><div><h3>VOICE / IPRN</h3><p>Sample voice routes and daily rates</p></div></div><RouteTable service="VOICE" items={items}/></article></div></section>}
-export default function Home(){
-const [ar,setAr]=useState(false),[slide,setSlide]=useState(0),[search,setSearch]=useState("");
-useEffect(()=>{const id=setInterval(()=>setSlide(s=>(s+1)%slides.length),6000);return()=>clearInterval(id)},[]);
-const t=(en:string,ara:string)=>ar?ara:en;
-const filtered=useMemo(()=>rows.filter(x=>(x.country+" "+x.code).toLowerCase().includes(search.toLowerCase())),[search]);
-return <main dir={ar?"rtl":"ltr"} lang={ar?"ar":"en"} className="site-shell">
-<div className="announcement"><i/> {t("GLOBAL SMS & INTERNATIONAL VOICE NETWORK","شبكة الرسائل والمكالمات الدولية")} <span>•</span> {t("Partner-focused telecom platform","منصة اتصالات مخصصة للشركاء")}</div>
-<header className="site-header"><a href="/" className="brand"><span className="brand-mark"><i/><i/><i/></span><span className="brand-name">NEX<span>CALL</span><small>SMS & VOICE NETWORK</small></span></a><nav className="desktop-nav"><a href="/login">{t("Login","تسجيل الدخول")}</a><a href="/forgot-password">{t("Forgot password?","نسيت كلمة المرور؟")}</a><a href="/register" className="register-link">{t("New user / Register","مستخدم جديد")}</a></nav><a href="/partner-portal" className="header-portal">{t("Partner Portal","بوابة الشركاء")} ↗</a></header>
-<div className="language-bar"><span>{t("Choose your language","اختر اللغة")}</span><div><button className={!ar?"selected":""} onClick={()=>setAr(false)}>🇬🇧 English</button><button className={ar?"selected":""} onClick={()=>setAr(true)}>🇪🇬 العربية</button></div></div>
-<section className="quick-access"><div className="quick-heading"><span className="section-kicker">{t("QUICK ACCESS","وصول سريع")}</span><small>{t("Every service opens on its own page","كل خدمة تفتح في صفحة مستقلة")}</small></div><div className="quick-grid">{quick.map(([label,href,ico])=><a href={href} key={href}><span>{ico}</span><b>{t(label,({"All Numbers":"كل الأرقام","SMS Routes":"مسارات SMS","Voice / IPRN":"المكالمات IPRN","Hot Termination":"هوت ترمنيشين","New Termination":"نيو ترمنيشين","Test Numbers":"أرقام الاختبار","Partner Portal":"بوابة الشركاء","Contact Support":"الدعم الفني"} as Record<string,string>)[label]||label)}</b><i>↗</i></a>)}</div></section>
-<section className={"banner-slider "+slides[slide].art}><div className="banner-copy"><span className="section-kicker">{slides[slide].eyebrow}</span><h1>{t(slides[slide].title,["وصول عالمي. اتصال بلا حدود.","مسارات مكالمات دولية.","شبكتك للاتصالات تبدأ هنا."][slide])}</h1><p>{t(slides[slide].copy,["استكشف مسارات رسائل SMS الدولية مع عرض واضح للدول والخدمات.","اكتشف تصنيفات مسارات المكالمات الدولية وIPRN من خلال منصة واحدة.","تصفح المسارات التجريبية واطلب اختبار المسارات وتواصل مع فريق الشركاء."][slide])}</p><div className="banner-actions"><a href="/numbers" className="primary-button">{t("Explore all routes","استكشف كل المسارات")} ↗</a><a href="/register" className="banner-secondary">{t("Create partner account","إنشاء حساب شريك")}</a></div></div><div className="banner-art"><div className="banner-globe">◎</div><span className="art-chip chip-a">SMS / API</span><span className="art-chip chip-b">VOICE</span><span className="art-chip chip-c">GLOBAL ROUTES</span></div><div className="slide-controls"><span>0{slide+1} / 0{slides.length}</span><div>{slides.map((s,i)=><button key={s.art} aria-label={"Slide "+(i+1)} onClick={()=>setSlide(i)} className={slide===i?"active":""}/>)}</div><button className="slide-next" onClick={()=>setSlide(s=>(s+1)%slides.length)}>→</button></div></section>
-<div className="demo-warning">ⓘ {t("All listed numbers and prices are illustrative demo data only. They are not live, available for booking, or connected to a supplier.","جميع الأرقام والأسعار المعروضة بيانات تجريبية للتوضيح فقط، وليست أرقامًا مباشرة أو متاحة للحجز أو مرتبطة بمورد.")}</div>
-<div className="directory-tools"><div><span className="section-kicker">{t("GLOBAL INVENTORY","قائمة الأرقام العالمية")}</span><h2>{t("Find your destination","ابحث عن الدولة المطلوبة")}</h2></div><label>⌕ <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t("Search country or calling code","ابحث عن الدولة أو كود الاتصال")}/></label></div>
-<DualTables title={t("Hot Termination","هوت ترمنيشين")} description={t("Popular sample routes. Separate SMS and voice listings.","مسارات تجريبية مميزة، مع جدول مستقل للرسائل وجدول للمكالمات.")} items={filtered.filter(x=>x.tag==="HOT")}/>
-<DualTables title={t("New Termination","نيو ترمنيشين")} description={t("Recently added sample route categories, shown separately by service.","مسارات تجريبية مضافة حديثًا، مع فصل الرسائل عن المكالمات.")} items={filtered.filter(x=>x.tag==="NEW")}/>
-<DualTables title={t("Test Numbers","أرقام الاختبار")} description={t("Sample routes marked for test-flow design preview only.","مسارات تجريبية مخصصة لمعاينة تصميم صفحة الاختبار فقط.")} items={filtered.filter(x=>x.tag==="TEST")}/>
-<footer className="site-footer"><div className="footer-main"><div className="footer-brand-block"><a href="/" className="brand"><span className="brand-mark"><i/><i/><i/></span><span className="brand-name">NEX<span>CALL</span><small>SMS & VOICE NETWORK</small></span></a><p>{t("A partner-focused telecom platform for discovering international SMS and voice routes, requesting tests and connecting with route partners.","منصة اتصالات للشركاء لاستكشاف مسارات الرسائل والمكالمات الدولية وطلب الاختبارات والتواصل مع شركاء المسارات.")}</p><a className="footer-contact" href="/partner-portal">{t("Become a partner","انضم كشريك")} ↗</a></div><div className="footer-column"><h4>{t("PLATFORM","المنصة")}</h4><a href="/numbers">{t("All numbers","كل الأرقام")}</a><a href="/sms">Premium SMS</a><a href="/voice">Voice / IPRN</a><a href="/hot-termination">{t("Hot termination","هوت ترمنيشين")}</a></div><div className="footer-column"><h4>{t("PARTNERS","الشركاء")}</h4><a href="/new-termination">{t("New termination","نيو ترمنيشين")}</a><a href="/test-numbers">{t("Test numbers","أرقام الاختبار")}</a><a href="/partner-portal">{t("Partner portal","بوابة الشركاء")}</a><a href="/register">{t("Create account","إنشاء حساب")}</a></div><div className="footer-column"><h4>{t("HELP & ACCOUNT","المساعدة والحساب")}</h4><a href="/support">{t("Contact support","الدعم الفني")}</a><a href="/login">{t("Login","تسجيل الدخول")}</a><a href="/forgot-password">{t("Forgot password","نسيت كلمة المرور")}</a><span className="footer-status"><i/> {t("Demo interface available","الواجهة التجريبية متاحة")}</span></div></div><div className="footer-disclaimer">{t("Demo notice: displayed numbers and prices are illustrative only. They are not live inventory, guaranteed routes or booking offers.","تنبيه: الأرقام والأسعار المعروضة تجريبية للتوضيح فقط، وليست مخزونًا مباشرًا أو مسارات مضمونة أو عروض حجز.")}</div><div className="footer-bottom"><span>© 2026 NexCall. {t("All rights reserved.","جميع الحقوق محفوظة.")}</span><span>{t("SMS & International Voice Network","شبكة الرسائل والمكالمات الدولية")}</span></div></footer>
-</main>}
+
+export default function Home() {
+  const [language,setLanguage] = useState<"en"|"ar">("en");
+  const [service,setService] = useState<Service>("both");
+  const [slide,setSlide] = useState(0);
+  const [search,setSearch] = useState("");
+  const [activeTab,setActiveTab] = useState<Category>("hot");
+  const ar = language === "ar";
+  const t = (en:string,ara:string) => ar ? ara : en;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 5500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const filtered = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return (category:Category) => data[category].filter(row =>
+      !term || (row.country + " " + row.code + " " + row.number).toLowerCase().includes(term)
+    );
+  }, [search]);
+
+  const totalRanges = (items:Route[]) => items.reduce((sum,item)=>sum+item.ranges,0);
+
+  return (
+    <main className="home" dir={ar?"rtl":"ltr"} lang={language}>
+      <header className="top-header">
+        <a className="wordmark" href="/" aria-label="OTPProvider IPRN home">
+          <span className="logo-symbol"><i/><i/><i/></span>
+          <span>otpprovider<span className="brand-dot">.</span>iprn</span>
+        </a>
+        <nav className="account-nav">
+          <a href="/login">{t("Login","تسجيل الدخول")}</a>
+          <a href="/forgot-password">{t("Forgot password?","نسيت كلمة المرور؟")}</a>
+          <a className="create-account" href="/register">{t("Create new account","إنشاء حساب جديد")}</a>
+        </nav>
+        <div className="language-switch" aria-label="Language">
+          <button className={!ar?"chosen":""} onClick={()=>setLanguage("en")}>EN</button>
+          <button className={ar?"chosen":""} onClick={()=>setLanguage("ar")}>عربي</button>
+        </div>
+      </header>
+
+      <section className="quick-panel">
+        <div className="quick-title">{t("QUICK ACCESS","وصول سريع")}<span>{t("Manage your numbers","إدارة أرقامك")}</span></div>
+        <div className="quick-buttons">
+          <a href="/my-numbers"><span className="quick-icon">▤</span><strong>My Number</strong><small>{t("Your allocated numbers","أرقامك المخصصة")}</small></a>
+          <a href="/test-numbers"><span className="quick-icon test-icon">⌕</span><strong>Test Number</strong><small>{t("Try a route before use","اختبر المسار قبل الاستخدام")}</small></a>
+        </div>
+        <div className="service-picker">
+          <span>{t("SERVICE TYPE","نوع الخدمة")}</span>
+          {(["sms","voice","both"] as Service[]).map(value=><button key={value} onClick={()=>setService(value)} className={service===value?"active":""}>{value==="sms"?"SMS":value==="voice"?"Voice":"Both"}</button>)}
+        </div>
+      </section>
+
+      <section className={"hero-banner "+slides[slide].className}>
+        <div className="hero-content">
+          <span className="eyebrow">{slides[slide].tag}</span>
+          <h1>{t(slides[slide].title,["اتصل بالعالم من مكان واحد.","مسارات صوتية بامتداد عالمي.","شبكتك تبدأ من هنا."][slide])}</h1>
+          <p>{t(slides[slide].copy,["استكشف مسارات الرسائل الدولية مع عرض واضح للأسعار والدول.","اكتشف فئات مسارات المكالمات الدولية من خلال منصة واحدة.","تصفح فئات المسارات ونطاقات الأرقام التجريبية وتواصل مع فريق الشركاء."][slide])}</p>
+          <div className="hero-actions"><a href="/register">{t("Create your account","أنشئ حسابك")} <b>↗</b></a><a href="#route-tables">{t("Browse routes","تصفح المسارات")}</a></div>
+        </div>
+        <div className="hero-graphic" aria-hidden="true"><div className="globe-ring ring-one"/><div className="globe-ring ring-two"/><div className="globe-core">OTP<span>IPRN</span></div><b className="floating-label label-sms">SMS ROUTES</b><b className="floating-label label-voice">VOICE</b><b className="floating-label label-global">GLOBAL NETWORK</b></div>
+        <div className="slider-controls"><span>0{slide+1} / 0{slides.length}</span><div>{slides.map((item,index)=><button key={item.className} aria-label={"Show slide "+(index+1)} onClick={()=>setSlide(index)} className={slide===index?"on":""}/>)}</div><button className="next-slide" onClick={()=>setSlide(v=>(v+1)%slides.length)} aria-label="Next slide">→</button></div>
+      </section>
+
+      <section className="route-area" id="route-tables">
+        <div className="section-heading">
+          <div><span className="section-eyebrow">{t("ROUTE DIRECTORY","دليل المسارات")}</span><h2>{t("Explore termination routes","استكشف مسارات الاتصالات")}</h2><p>{t("Compare country coverage, sample numbers and daily, weekly and monthly rates.","قارن تغطية الدول والأرقام التجريبية والأسعار اليومية والأسبوعية والشهرية.")}</p></div>
+          <label className="route-search"><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t("Search country, code or number","ابحث عن الدولة أو الكود أو الرقم")}/></label>
+        </div>
+
+        <div className="tabs-row">
+          <div className="category-tabs">{categories.map(item=><button key={item.key} className={activeTab===item.key?"active":""} onClick={()=>{setActiveTab(item.key);document.getElementById(item.key+"-table")?.scrollIntoView({behavior:"smooth",block:"start"});}}><strong>{t(item.title, item.key==="hot"?"هوت ترمنيشين":item.key==="new"?"نيو ترمنيشين":"أرقام الاختبار")}</strong><small>{t(item.sub,item.key==="hot"?"المسارات الأكثر طلبًا":item.key==="new"?"مسارات مضافة حديثًا":"مسارات تجريبية")}</small></button>)}</div>
+          <span className="demo-pill"><i/> {t("DEMO LISTINGS","بيانات تجريبية")}</span>
+        </div>
+
+        {categories.map(category=>{
+          const items=filtered(category.key);
+          return <section className="table-section" id={category.key+"-table"} key={category.key}>
+            <div className="table-section-heading"><div><span className="section-eyebrow">{category.key==="hot"?"01 / HOT ROUTES":category.key==="new"?"02 / NEW ROUTES":"03 / TEST ROUTES"}</span><h3>{t(category.title,category.key==="hot"?"هوت ترمنيشين":category.key==="new"?"نيو ترمنيشين":"أرقام الاختبار")}</h3></div><span className="range-total"><strong>{totalRanges(items).toLocaleString("en-US")}</strong> {t("total ranges","إجمالي الرينجات")}</span></div>
+            <div className="table-scroll"><table><thead><tr><th>#</th><th>{t("COUNTRY","الدولة")}</th><th>{t("NUMBER","الرقم")}</th><th>{t("CODE","الكود")}</th>{(service==="sms"||service==="both")&&<th>SMS / DAY</th>}{(service==="voice"||service==="both")&&<th>VOICE / DAY</th>}<th>{t("WEEKLY","أسبوعي")}</th><th>{t("MONTHLY","شهري")}</th><th>{t("RANGES","الرينجات")}</th></tr></thead>
+              <tbody>{items.map((row,index)=><tr key={row.country}><td className="row-number">{String(index+1).padStart(2,"0")}</td><td><span className="country-name"><b>{row.flag}</b><strong>{row.country}</strong></span></td><td><code>{row.number}</code></td><td className="dial-code">{row.code}</td>{(service==="sms"||service==="both")&&<td className="price">{row.daily}</td>}{(service==="voice"||service==="both")&&<td className="price">{(Number(row.daily.slice(1))*0.82).toFixed(3).replace(/^/,"$")}</td>}<td className="price">{row.weekly}</td><td className="price">{row.monthly}</td><td><span className="range-count">{row.ranges.toLocaleString("en-US")}</span></td></tr>)}</tbody>
+            </table>{items.length===0&&<div className="empty-results">{t("No matching sample routes.","لا توجد مسارات تجريبية مطابقة.")}</div>}</div>
+            <div className="table-summary"><span>{t("Showing","عرض")} <b>{items.length}</b> {t("sample countries","دول تجريبية")}</span><span>{t("Total sample ranges","إجمالي الرينجات التجريبية")}: <b>{totalRanges(items).toLocaleString("en-US")}</b></span></div>
+          </section>;
+        })}
+        <p className="demo-disclaimer">ⓘ {t("All displayed numbers, rates and range counts are illustrative demo data only. They are not live inventory, confirmed availability or booking offers.","جميع الأرقام والأسعار وأعداد الرينجات المعروضة بيانات تجريبية للتوضيح فقط، وليست مخزونًا مباشرًا أو توافرًا مؤكدًا أو عروض حجز.")}</p>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-main"><div><a className="wordmark footer-logo" href="/"><span className="logo-symbol"><i/><i/><i/></span><span>otpprovider<span className="brand-dot">.</span>iprn</span></a><p>{t("International SMS and voice route directory for telecom partners.","دليل مسارات الرسائل والمكالمات الدولية لشركاء الاتصالات.")}</p></div><div><h4>{t("PLATFORM","المنصة")}</h4><a href="/my-numbers">My Number</a><a href="/test-numbers">Test Number</a><a href="/register">{t("Create account","إنشاء حساب")}</a></div><div><h4>{t("ACCOUNT","الحساب")}</h4><a href="/login">{t("Login","تسجيل الدخول")}</a><a href="/forgot-password">{t("Forgot password","نسيت كلمة المرور")}</a><a href="/support">{t("Support","الدعم")}</a></div><div><h4>{t("PARTNERS","الشركاء")}</h4><a href="/partner-portal">{t("Partner portal","بوابة الشركاء")}</a><a href="/contact">{t("Contact us","تواصل معنا")}</a></div></div>
+        <div className="footer-bottom"><span>© 2026 OTPProvider IPRN. {t("All rights reserved.","جميع الحقوق محفوظة.")}</span><span>{t("Sample listings are not live offers.","القوائم التجريبية ليست عروضًا مباشرة.")}</span></div>
+      </footer>
+    </main>
+  );
+}
